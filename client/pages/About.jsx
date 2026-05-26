@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
+import { FaCss3 } from "react-icons/fa";
 import { 
   SiReact, 
   SiNodedotjs, 
   SiJavascript, 
   SiHtml5, 
-  SiCss, 
   SiMongodb, 
   SiTailwindcss, 
   SiVite, 
@@ -19,7 +19,7 @@ export default function About() {
     { icon: SiReact, label: "React.js", color: "text-[#61dafb]", shadow: "hover:shadow-[#61dafb]/20 hover:border-[#61dafb]/40" },
     { icon: SiJavascript, label: "JavaScript", color: "text-[#f7df1e]", shadow: "hover:shadow-[#f7df1e]/20 hover:border-[#f7df1e]/40" },
     { icon: SiHtml5, label: "HTML5", color: "text-[#e34f26]", shadow: "hover:shadow-[#e34f26]/20 hover:border-[#e34f26]/40" },
-    { icon: SiCss, label: "CSS3", color: "text-[#1572b6]", shadow: "hover:shadow-[#1572b6]/20 hover:border-[#1572b6]/40" },
+    { icon: FaCss3, label: "CSS3", color: "text-[#1572b6]", shadow: "hover:shadow-[#1572b6]/20 hover:border-[#1572b6]/40" },
     { icon: SiTailwindcss, label: "Tailwind CSS", color: "text-[#38bdf8]", shadow: "hover:shadow-[#38bdf8]/20 hover:border-[#38bdf8]/40" },
     { icon: SiVite, label: "Vite", color: "text-[#646cff]", shadow: "hover:shadow-[#646cff]/20 hover:border-[#646cff]/40" },
   ];
