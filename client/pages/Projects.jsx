@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { FiExternalLink, FiGithub } from "react-icons/fi";
-import { SiHtml5, SiCss, SiJavascript, SiReact, SiVite } from "react-icons/si";
+import { FaCss3 } from "react-icons/fa";
+import { SiHtml5, SiJavascript, SiReact, SiVite } from "react-icons/si";
 import { TbCloud } from "react-icons/tb";
 import TiltCard from "../components/TiltCard.jsx";
 
@@ -9,7 +10,7 @@ const projects = [
     title: "Portfolio Website",
     desc: "A clean, responsive personal portfolio website showcasing my development journey, projects, and skills. Built focusing on light weights and layouts.",
     tech: ["HTML5", "CSS3", "JavaScript"],
-    icons: [SiHtml5, SiCss, SiJavascript],
+    icons: [SiHtml5, FaCss3, SiJavascript],
     demo: "#",
     github: "https://github.com/Rahulweb1/Portfolio-main",
     glowColor: "shadow-[0_0_50px_-12px_rgba(99,102,241,0.3)] hover:border-indigo-500/40",
