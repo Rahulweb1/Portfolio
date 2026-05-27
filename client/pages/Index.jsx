@@ -95,7 +95,7 @@ export default function Index() {
               </div>
               <div className="flex items-center gap-1.5 hover:text-white transition-colors">
                 <FiPhone className="text-fuchsia-400" />
-                <a href="tel:+917708398139">7708398139</a>
+                <a href="tel:+917708598139">7708598139</a>
               </div>
               <div className="flex items-center gap-1.5 hover:text-white transition-colors">
                 <FiGithub className="text-emerald-400" />

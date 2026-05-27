@@ -1,71 +1,61 @@
-# 🚀 Rahul's Premium 3D Interactive Portfolio
+# Rahul's Portfolio Website
 
-A gorgeous, highly-interactive, full-stack personal portfolio website built with cutting-edge MERN technologies. Designed with vibrant cosmic aesthetics, smooth 3D tilt effects, custom-stylized sections, scroll-triggered micro-animations, and full mobile-responsive optimization.
+A clean, interactive personal portfolio website showcasing Rahul's skills, projects, education, and internship journey as a Full Stack Web Developer. It is built using the MERN stack frontend technologies (React, Tailwind CSS, and Framer Motion).
 
-![Portfolio Preview](https://img.shields.io/badge/Status-Active-success)
-![React](https://img.shields.io/badge/React-18.2.0-blue)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6-yellow)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.0-cyan)
-![FramerMotion](https://img.shields.io/badge/Framer--Motion-10+-purple)
-![Vite](https://img.shields.io/badge/Vite-4.0-purple)
+## Features & Sections
 
----
+### 1. Hero Section
+- **Title Loop**: A rotating introduction displaying titles like *MERN Stack Developer*, *Full Stack Engineer*, and *UI/UX Creator*.
+- **Interactive Background**: Animated floating shapes that react to mouse movements.
+- **Quick Stats**: Mini widgets showing core tech stack, degree, and active learning progress.
 
-## ✨ Visual Highlights & Premium Sections
+### 2. What I Do (Services)
+- Service cards detailing areas of expertise:
+  - **Frontend Development**: Building responsive interfaces with React.
+  - **Backend & Database**: Building APIs and database queries with Node.js, Express, and MongoDB.
+  - **UI/UX Animations**: Enhancing interactive elements with smooth transitions.
 
-### 1. 🌌 Cosmic Hero Header
-- **Multi-Title Loop**: Dynamic text cycler rotating through *MERN Stack Developer*, *Full Stack Engineer*, and *UI/UX Creator* with springy entry/exit animations.
-- **3D Interactive Backdrop Canvas**: Floating elements powered by `react-three-fiber` and `Three.js` that interact dynamically with the mouse viewport.
-- **Outcome Stats Badges**: Custom-glow mini dashboards summarizing core technologies, degrees, and active learning state.
+### 3. About Me (Timeline & Skills)
+- **Education & Experience Timeline**: A vertical timeline showing:
+  - Professional Internship at Tech Volt Software.
+  - B.Tech in Information Technology at Erode Sengunthar Engineering College.
+  - High school and secondary school education history.
+  - Deep Learning for NLP Workshop at NIT Trichy.
+- **Skills Grid**: Interactive skill capsules for React, Node.js, Express, MongoDB, Tailwind CSS, and Git.
 
-### 2. 💎 "My Services" (3D Glassmorphic Grid)
-- Custom-glow 3D tilt cards highlighting specialties: **Frontend Craftsmanship**, **Backend & API Architecture**, and **UX/Animation Engineering**.
-- Deep, glassmorphic layout backing with mouse-following hover gradient overlays.
+### 4. Projects Showcase
+- Key project cards with completion progress indicators and code repositories:
+  - **Portfolio Website**
+  - **QR Code Generator**
+  - **Weather App**
 
-### 3. ⚡ "About Me" (Neon Timeline & Tech Stack Orbit)
-- **Vertically Wired Timeline**: A clean, colored vertical timeline displaying professional internships (Tech Volt Software) and academic degrees (B.Tech IT), linked together by neon fuchsia and indigo pathway lines.
-- **Active Brand Skill Badges**: Micro-animated capsules that light up in their official brand logo colors on hover (React-blue, JavaScript-yellow, MongoDB-green, etc.).
+### 5. Development Workflow
+- A step-by-step roadmap showing how projects are designed and developed:
+  - **Concept & Strategy** ➔ **Development & Logic** ➔ **Optimization & UI** ➔ **Deployment & Scaling**
 
-### 4. 🗃 "Projects Showcase" (Abstract Mockups & Completion Meters)
-- Custom grid cards showing advanced portfolios: **Portfolio Website**, **QR Code Generator**, and **Weather App**.
-- **Interactive Graphical Mockups**: Live CSS-generated mockup widgets built right into the cards (e.g. mini browser consoles, scanner grids with pulsing laser bars, cloud-weather widgets).
-- **Linear Neon Loaders**: Live progress completion tracking bars for each repository.
+### 6. Developer Scratchpad (Task Manager)
+- A task checklist that allows you to add, toggle, and delete daily tasks.
+- Saves progress to the browser's **Local Storage** so tasks persist across page reloads.
+- Includes a progress bar showing completion rate.
 
-### 5. 🛠 "Development Workflow" (Horizontal Step-by-Step Path)
-- An engaging 4-stage technical roadmap detailing Rahul's systematic pipeline: **Concept & Strategy** ➔ **Development & Logic** ➔ **Optimization & UI** ➔ **Deployment & Scaling**.
-- Connected together via dynamic neon connecting dots and horizontal vectors.
+### 7. Learning Horizon
+- A tracking board for emerging technologies currently being learned (Next.js, TypeScript, etc.).
 
-### 6. 📝 "Developer Scratchpad" (Cyberpunk Board Task Manager)
-- A fully functional interactive scratchpad tool backed by **HTML5 LocalStorage** persistence.
-- **Promp-Style Interface**: Input field styled as a green `$ console terminal` with pulsing carets.
-- **Completion Meter**: Dynamic dashboard that computes the task completion rate in real-time, feeding a colorful gradient loading bar.
-
-### 7. 🛰 "Learning Horizon" (Future Radar & Exploration Grid)
-- An ambitious tech-radar tracking upcoming technologies currently being explored (Next.js 14, TypeScript, Three.js, GraphQL, AI APIs, Docker) complete with proficiency bars.
-
-### 8. 📯 "Holographic Connect Hub"
-- Removed generic contact forms in favor of standard 3D holographic links.
-- Interactive custom cards for **GitHub**, **LinkedIn**, **Twitter**, and **Email** with smooth mouse-tracking spotlight overlays.
+### 8. Let's Connect
+- Quick-access cards to connect on various platforms including GitHub, LinkedIn, Twitter, and Email.
 
 ---
 
-## 🛠 Tech Stack
+## Technical Stack
 
-- **Frontend Core**: React 18 (Hooks + Router v6) + ES6 JavaScript
-- **Styling & Theme**: Vanilla CSS + Tailwind CSS (vibrant HSL dark-mode, backdrop-blur-md, custom shadows)
-- **Physics & Motion**: Framer Motion (orchestrated entries, springy scales) + Lucide / React Icons
-- **Backbone Server**: Express.js server integration
-- **Build Engine**: Vite (extremely fast Hot Module Replacement)
+- **Frontend**: React 18, React Router v6, ES6 JavaScript
+- **Styling**: Tailwind CSS
+- **Animations**: Framer Motion
+- **Build Tool**: Vite
 
 ---
 
-## 🚀 Quick Start & Deployment
-
-### Prerequisites
-- Node.js (v18 or higher)
-- npm or pnpm package manager
-
-### Installation & Run
+## Installation & Setup
 
 1. **Clone the repository**
    ```bash
@@ -78,45 +68,45 @@ A gorgeous, highly-interactive, full-stack personal portfolio website built with
    npm install
    ```
 
-3. **Start the local dev server**
+3. **Run the development server**
    ```bash
    npm run dev
    ```
-   Navigate your browser to `http://localhost:8080` to see the live portfolio!
+   Open `http://localhost:8080` in your web browser.
 
 ---
 
-## 🏗 Directory Architecture
+## Directory Structure
 
 ```
 Portfolio/
-├── client/                 # React dynamic frontend
-│   ├── components/         # Premium reusable widgets
-│   │   ├── Services.jsx    # Glassmorphic cards
-│   │   ├── Workflow.jsx    # Sequential pipeline
-│   │   ├── Horizon.jsx     # Future tech radar
-│   │   ├── Hero3DCanvas.jsx# 3D interactive R3F layout
-│   │   └── TiltCard.jsx    # 3D hover-tilt container
-│   ├── pages/             # App route sections
-│   │   ├── Index.jsx      # Core home wrapper
-│   │   ├── About.jsx      # Neon experience timeline
-│   │   ├── Projects.jsx   # Project cards & CSS mockups
-│   │   ├── Tasks.jsx      # Cyber scratchpad manager
-│   │   └── Contact.jsx    # Holographic connection hub
-├── server/                # Express backend logic
-└── public/               # Static assets & media
+├── client/                 # React frontend
+│   ├── components/         # Reusable page components
+│   │   ├── Services.jsx    # Services section
+│   │   ├── Workflow.jsx    # Roadmap section
+│   │   ├── Horizon.jsx     # Learning horizon section
+│   │   ├── Hero3DCanvas.jsx# Floating elements canvas
+│   │   └── TiltCard.jsx    # Card animation wrapper
+│   ├── pages/             # Page layouts
+│   │   ├── Index.jsx      # Home layout
+│   │   ├── About.jsx      # Timeline & Skills
+│   │   ├── Projects.jsx   # Project cards
+│   │   ├── Tasks.jsx      # Local scratchpad tool
+│   │   └── Contact.jsx    # Contact cards
+├── server/                # Backend code
+└── public/               # Static assets
 ```
 
 ---
 
-## 📞 Let's Connect
+## Contact Details
 
 **Rahul K** - [rahulkandasamy7@gmail.com](mailto:rahulkandasamy7@gmail.com)
 
 - **GitHub**: [@Rahulweb1](https://github.com/Rahulweb1)
 - **LinkedIn**: [Rahul K](https://linkedin.com)
-- **Phone**: [+91 77083 98139](tel:+917708398139)
+- **Phone**: [+91 77085 98139](tel:+917708598139)
 
 ***
 
-⭐ **Designed & Engineered with ❤️ by Rahul** | Powered by React, Tailwind & Framer Motion
+⭐ **Built by Rahul** | Powered by React, Tailwind & Framer Motion
