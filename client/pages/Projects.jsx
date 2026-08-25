@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiExternalLink, FiGithub, FiMaximize2, FiCpu, FiShoppingBag, FiMessageSquare, FiLayers, FiCheck } from "react-icons/fi";
-import { SiHtml5, SiCss, SiJavascript, SiReact, SiVite, SiNodedotjs, SiExpress, SiMongodb } from "react-icons/si";
+import { SiHtml5, SiCss3, SiJavascript, SiReact, SiVite, SiNodedotjs, SiExpress, SiMongodb } from "react-icons/si";
 import { TbCloud } from "react-icons/tb";
 import TiltCard from "../components/TiltCard.jsx";
 import MaskedHeading from "../components/MaskedHeading.jsx";
@@ -189,7 +189,7 @@ const projectList = [
       "Semantic HTML5: Accessible markup with high contrast design tokens."
     ],
     tech: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
-    icons: [SiHtml5, SiCss, SiJavascript],
+    icons: [SiHtml5, SiCss3, SiJavascript],
     demo: "#",
     github: "https://github.com/Rahulweb1/Portfolio-main",
     completion: "100%",
