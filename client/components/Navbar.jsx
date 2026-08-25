@@ -1,16 +1,14 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { FiMenu, FiX } from "react-icons/fi";
+import GooeyNav from "./GooeyNav.jsx";
 
 const links = [
-  { id: "home", label: "Home" },
-  { id: "services", label: "Services" },
-  { id: "about", label: "About" },
-  { id: "projects", label: "Projects" },
-  { id: "workflow", label: "Workflow" },
-  { id: "tasks", label: "Tasks" },
-  { id: "horizon", label: "Horizon" },
-  { id: "contact", label: "Connect" },
+  { id: "home", label: "Home", href: "#home" },
+  { id: "about", label: "About", href: "#about" },
+  { id: "projects", label: "Work", href: "#projects" },
+  { id: "engineering", label: "Engineering", href: "#engineering" },
+  { id: "contact", label: "Connect", href: "#contact" },
 ];
 
 export default function Navbar() {
@@ -26,17 +24,18 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleClick = (e, id) => {
+  const handleNavClick = (e, item) => {
+    const id = typeof item === "string" ? item : item.id;
     if (id === "home") {
       window.scrollTo({ top: 0, behavior: "smooth" });
       setOpen(false);
       return;
     }
     if (location.pathname === "/") {
-      e.preventDefault();
+      if (e?.preventDefault) e.preventDefault();
       const el = document.getElementById(id);
       if (el) {
-        const offset = 80; // height of header + buffer
+        const offset = 80;
         const bodyRect = document.body.getBoundingClientRect().top;
         const elementRect = el.getBoundingClientRect().top;
         const elementPosition = elementRect - bodyRect;
@@ -55,40 +54,41 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-white/10 bg-background/80 backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.1)]"
+          ? "border-b border-white/10 bg-[#030712]/85 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.5)]"
           : "bg-transparent border-b border-transparent"
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <Link
           to="/"
-          onClick={(e) => handleClick(e, "home")}
-          className="flex items-center gap-2 group"
+          onClick={(e) => handleNavClick(e, "home")}
+          className="flex items-center gap-2.5 group"
         >
-          <span className="h-3.5 w-3.5 rounded-full bg-gradient-to-r from-indigo-500 via-fuchsia-500 to-emerald-500 shadow-[0_0_20px_theme(colors.indigo.400/80%)] group-hover:scale-110 transition-transform" />
-          <span className="font-bold tracking-tight text-lg bg-clip-text text-transparent bg-[linear-gradient(90deg,#818cf8,#f472b6,#34d399)] group-hover:opacity-90 transition-opacity">
+          <span className="h-3 w-3 rounded-full bg-white shadow-[0_0_15px_rgba(255,255,255,0.9)] group-hover:scale-110 transition-transform" />
+          <span className="font-bold tracking-tight text-lg text-white group-hover:text-gray-300 transition-colors">
             Rahul K
           </span>
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-1">
-          {links.map((l) => (
-            <a
-              key={l.id}
-              href={l.id === "home" ? "/" : `/#${l.id}`}
-              onClick={(e) => handleClick(e, l.id)}
-              className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 text-foreground/80 hover:text-white hover:bg-white/5"
-            >
-              {l.label}
-            </a>
-          ))}
-        </nav>
+        {/* Desktop GooeyNav */}
+        <div className="hidden md:flex items-center">
+          <GooeyNav
+            items={links}
+            particleCount={14}
+            particleDistances={[75, 12]}
+            particleR={90}
+            initialActiveIndex={0}
+            animationTime={500}
+            timeVariance={250}
+            colors={[1, 2, 3, 1, 2, 3, 1, 4]}
+            onItemClick={handleNavClick}
+          />
+        </div>
 
         {/* Mobile menu toggle */}
         <button
           onClick={() => setOpen((v) => !v)}
-          className="md:hidden p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+          className="md:hidden p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors text-white"
           aria-label="Toggle Menu"
         >
           {open ? <FiX className="h-5 w-5" /> : <FiMenu className="h-5 w-5" />}
@@ -97,14 +97,14 @@ export default function Navbar() {
 
       {/* Mobile nav */}
       {open && (
-        <div className="md:hidden border-t border-white/10 bg-background/95 backdrop-blur-xl animate-in fade-in slide-in-from-top-5 duration-200">
+        <div className="md:hidden border-t border-white/10 bg-[#030712]/95 backdrop-blur-2xl animate-in fade-in slide-in-from-top-5 duration-200">
           <div className="mx-auto max-w-7xl px-4 py-4 flex flex-col gap-2">
             {links.map((l) => (
               <a
                 key={l.id}
                 href={l.id === "home" ? "/" : `/#${l.id}`}
-                onClick={(e) => handleClick(e, l.id)}
-                className="w-full px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/5 text-sm font-medium transition-colors text-foreground/90 hover:text-white"
+                onClick={(e) => handleNavClick(e, l.id)}
+                className="w-full px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-semibold transition-colors text-white"
               >
                 {l.label}
               </a>

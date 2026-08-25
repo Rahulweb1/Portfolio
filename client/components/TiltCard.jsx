@@ -1,6 +1,19 @@
 import { useRef } from "react";
+import GlareHover from "./GlareHover.jsx";
 
-export default function TiltCard({ children, className = "", maxTilt = 12, scale = 1.02, ...rest }) {
+export default function TiltCard({ 
+  children, 
+  className = "", 
+  maxTilt = 10, 
+  scale = 1.02, 
+  glareColor = "#ffffff",
+  glareOpacity = 0.25,
+  glareAngle = -35,
+  glareSize = 280,
+  transitionDuration = 700,
+  borderRadius = "1rem",
+  ...rest 
+}) {
   const ref = useRef(null);
 
   const handleMove = (e) => {
@@ -21,8 +34,24 @@ export default function TiltCard({ children, className = "", maxTilt = 12, scale
   };
 
   return (
-    <div ref={ref} onMouseMove={handleMove} onMouseLeave={reset} className={`transition-transform duration-200 will-change-transform ${className}`} {...rest}>
-      {children}
+    <div 
+      ref={ref} 
+      onMouseMove={handleMove} 
+      onMouseLeave={reset} 
+      className={`transition-transform duration-200 will-change-transform h-full ${className}`} 
+      {...rest}
+    >
+      <GlareHover
+        glareColor={glareColor}
+        glareOpacity={glareOpacity}
+        glareAngle={glareAngle}
+        glareSize={glareSize}
+        transitionDuration={transitionDuration}
+        borderRadius={borderRadius}
+        className="h-full w-full"
+      >
+        {children}
+      </GlareHover>
     </div>
   );
 }

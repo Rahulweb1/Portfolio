@@ -150,4 +150,15 @@
   100% { transform: translate(0px, 0px) scale(1); }
 }
 
-@layer base { html { scroll-behavior: smooth } }
+@layer base { 
+  html { 
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 100vh;
+  }
+}
