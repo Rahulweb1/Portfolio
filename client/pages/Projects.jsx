@@ -4,6 +4,7 @@ import { FiExternalLink, FiGithub, FiMaximize2, FiCpu, FiShoppingBag, FiMessageS
 import { SiHtml5, SiCss3, SiJavascript, SiReact, SiVite, SiNodedotjs, SiExpress, SiMongodb } from "react-icons/si";
 import { TbCloud } from "react-icons/tb";
 import TiltCard from "../components/TiltCard.jsx";
+import Card3D from "../components/Card3D.jsx";
 import MaskedHeading from "../components/MaskedHeading.jsx";
 import ProjectCaseStudyModal from "../components/ProjectCaseStudyModal.jsx";
 import MagneticButton from "../components/MagneticButton.jsx";
@@ -302,7 +303,7 @@ export default function Projects() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4 }}
               >
-                <TiltCard className="h-full">
+                <Card3D maxTilt={10} glareOpacity={0.2} className="h-full">
                   <div className="group flex flex-col h-full rounded-3xl border border-white/10 bg-[#05020c]/80 hover:border-purple-500/40 hover:bg-[#070312]/90 backdrop-blur-2xl p-6 sm:p-7 transition-all duration-300 shadow-2xl relative overflow-hidden">
                     {/* Visual Mockup */}
                     <div className="mb-5">
@@ -391,7 +392,7 @@ export default function Projects() {
                       </div>
                     </div>
                   </div>
-                </TiltCard>
+                </Card3D>
               </motion.div>
             ))}
           </div>
@@ -417,7 +418,7 @@ export default function Projects() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3 }}
               >
-                <TiltCard className="h-full">
+                <Card3D maxTilt={10} glareOpacity={0.2} className="h-full">
                   <div className="group flex flex-col h-full rounded-3xl border border-white/10 bg-[#05020c]/80 hover:border-purple-500/30 hover:bg-[#070312]/90 backdrop-blur-2xl p-5 transition-all duration-300 shadow-xl">
                     <div className="mb-4">
                       {p.mockup}
@@ -473,7 +474,7 @@ export default function Projects() {
                       </a>
                     </div>
                   </div>
-                </TiltCard>
+                </Card3D>
               </motion.div>
             ))}
           </div>

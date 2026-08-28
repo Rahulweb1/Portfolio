@@ -9,6 +9,7 @@ import HeroShowcaseBox from "../components/HeroShowcaseBox.jsx";
 import MaskedHeading from "../components/MaskedHeading.jsx";
 import ScrollReveal from "../components/ScrollReveal.jsx";
 import GlareHover from "../components/GlareHover.jsx";
+import Card3D from "../components/Card3D.jsx";
 import MagneticButton from "../components/MagneticButton.jsx";
 import { 
   FiArrowRight, 
@@ -76,25 +77,37 @@ export default function Index() {
   };
 
   const scrollToSection = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      const offset = 80;
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = el.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth"
-      });
+    if (window.__lenis) {
+      window.__lenis.scrollTo(`#${id}`, { offset: -70, duration: 1.4 });
+    } else {
+      const el = document.getElementById(id);
+      if (el) {
+        const offset = 70;
+        const bodyRect = document.body.getBoundingClientRect().top;
+        const elementRect = el.getBoundingClientRect().top;
+        const elementPosition = elementRect - bodyRect;
+        window.scrollTo({
+          top: elementPosition - offset,
+          behavior: "smooth"
+        });
+      }
     }
   };
 
   return (
-    <div className="relative space-y-24 md:space-y-32">
+    <div className="relative space-y-24 md:space-y-36">
       {/* ACT 1: ARRIVAL — HERO SECTION */}
-      <Section id="home" className="pt-6 md:pt-12 pb-8">
+      <Section id="home" className="pt-6 md:pt-12 pb-8 relative">
+        {/* Subtle Chapter Counter Accent */}
+        <div className="flex items-center gap-2 mb-3">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-purple-400 font-bold bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20">
+            CHAPTER // 01
+          </span>
+          <span className="font-mono text-[10px] text-slate-500 tracking-wider uppercase">
+            ARRIVAL & IDENTITY
+          </span>
+        </div>
+
         <div className="grid gap-12 lg:grid-cols-12 items-center">
           
           {/* Left Column: Hero Interactive Content */}
@@ -174,7 +187,7 @@ export default function Index() {
               {/* Email Capsule */}
               <button
                 onClick={handleCopyEmail}
-                className="group px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] hover:border-purple-500/40 hover:bg-purple-500/10 backdrop-blur-xl transition-all duration-200 flex items-center gap-2 text-xs font-mono text-slate-300 hover:text-white"
+                className="group px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] hover:border-purple-500/40 hover:bg-purple-500/10 backdrop-blur-xl transition-all duration-200 flex items-center gap-2 text-xs font-mono text-slate-300 hover:text-white cursor-pointer"
                 title="Click to copy email"
               >
                 <FiMail className="text-purple-400 group-hover:scale-110 transition-transform" />
@@ -185,7 +198,7 @@ export default function Index() {
               {/* Phone Capsule */}
               <a
                 href="tel:+917708598139"
-                className="group px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] hover:border-purple-500/40 hover:bg-purple-500/10 backdrop-blur-xl transition-all duration-200 flex items-center gap-2 text-xs font-mono text-slate-300 hover:text-white"
+                className="group px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] hover:border-purple-500/40 hover:bg-purple-500/10 backdrop-blur-xl transition-all duration-200 flex items-center gap-2 text-xs font-mono text-slate-300 hover:text-white cursor-pointer"
               >
                 <FiPhone className="text-purple-400 group-hover:scale-110 transition-transform" />
                 <span>+91 77085 98139</span>
@@ -196,7 +209,7 @@ export default function Index() {
                 href="https://github.com/Rahulweb1" 
                 target="_blank" 
                 rel="noreferrer"
-                className="group px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] hover:border-purple-500/40 hover:bg-purple-500/10 backdrop-blur-xl transition-all duration-200 flex items-center gap-2 text-xs font-mono text-slate-300 hover:text-white"
+                className="group px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] hover:border-purple-500/40 hover:bg-purple-500/10 backdrop-blur-xl transition-all duration-200 flex items-center gap-2 text-xs font-mono text-slate-300 hover:text-white cursor-pointer"
               >
                 <FiGithub className="text-purple-400 group-hover:scale-110 transition-transform" />
                 <span>Rahulweb1</span>
@@ -210,15 +223,14 @@ export default function Index() {
               </div>
             </motion.div>
 
-            {/* Holographic HUD Metrics Grid */}
+            {/* 3D Holographic HUD Metrics Grid */}
             <motion.div 
               variants={itemVariants} 
               className="grid grid-cols-3 gap-3 sm:gap-4 max-w-xl border-t border-white/10 pt-5"
             >
-              <GlareHover
-                glareColor="#c084fc"
-                glareOpacity={0.2}
-                glareAngle={-35}
+              <Card3D
+                maxTilt={12}
+                glareOpacity={0.22}
                 borderRadius="1.25rem"
                 className="h-full"
               >
@@ -234,12 +246,11 @@ export default function Index() {
                     <p className="text-[10px] font-mono text-purple-300">React • Node • Mongo</p>
                   </div>
                 </div>
-              </GlareHover>
+              </Card3D>
 
-              <GlareHover
-                glareColor="#a855f7"
-                glareOpacity={0.2}
-                glareAngle={-35}
+              <Card3D
+                maxTilt={12}
+                glareOpacity={0.22}
                 borderRadius="1.25rem"
                 className="h-full"
               >
@@ -255,12 +266,11 @@ export default function Index() {
                     <p className="text-[10px] font-mono text-purple-300">GPA: 7.00 • ESEC</p>
                   </div>
                 </div>
-              </GlareHover>
+              </Card3D>
 
-              <GlareHover
-                glareColor="#a855f7"
-                glareOpacity={0.2}
-                glareAngle={-35}
+              <Card3D
+                maxTilt={12}
+                glareOpacity={0.22}
                 borderRadius="1.25rem"
                 className="h-full"
               >
@@ -279,7 +289,7 @@ export default function Index() {
                     <p className="text-[10px] font-mono text-slate-400">Immediate Start</p>
                   </div>
                 </div>
-              </GlareHover>
+              </Card3D>
             </motion.div>
             
             {/* Magnetic High-Impact Action Row */}
@@ -317,19 +327,21 @@ export default function Index() {
             </motion.div>
           </motion.div>
 
-          {/* Right Column: Hero Interactive Developer Showcase Box */}
+          {/* Right Column: Hero Interactive Developer Showcase Box with 3D Depth */}
           <motion.div 
             className="lg:col-span-5 w-full flex justify-center lg:justify-end items-center"
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.25, duration: 0.65, ease: "easeOut" }}
           >
-            <HeroShowcaseBox onExploreProjects={() => scrollToSection("projects")} />
+            <Card3D maxTilt={8} glareOpacity={0.18} borderRadius="1.75rem" className="w-full max-w-lg">
+              <HeroShowcaseBox onExploreProjects={() => scrollToSection("projects")} />
+            </Card3D>
           </motion.div>
         </div>
       </Section>
 
-      {/* STATEMENT BRIDGE */}
+      {/* STATEMENT 3D BRIDGE */}
       <div className="py-16 max-w-4xl mx-auto px-4 text-center">
         <ScrollReveal
           baseOpacity={0.15}
@@ -337,29 +349,61 @@ export default function Index() {
           baseRotation={2}
           blurStrength={6}
           containerClassName="my-4"
-          textClassName="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white leading-relaxed"
+          textClassName="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white leading-relaxed font-unbounded"
         >
           Crafting high-performance full stack web applications with modern React craftsmanship, resilient backend architectures, and seamless user experiences.
         </ScrollReveal>
       </div>
 
       {/* ACT 2: DISCOVERY — ABOUT & COMPETENCIES */}
-      <Section id="about" className="py-6 border-t border-white/10">
+      <Section id="about" className="py-8 border-t border-white/10 relative">
+        <div className="flex items-center gap-2 mb-4">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-purple-400 font-bold bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20">
+            CHAPTER // 02
+          </span>
+          <span className="font-mono text-[10px] text-slate-500 tracking-wider uppercase">
+            ORIGIN & TECHNICAL DNA
+          </span>
+        </div>
         <About />
       </Section>
 
       {/* ACT 3: PROOF — PROJECTS & CASE STUDIES */}
-      <Section id="projects" className="py-6 border-t border-white/10">
+      <Section id="projects" className="py-8 border-t border-white/10 relative">
+        <div className="flex items-center gap-2 mb-4">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-purple-400 font-bold bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20">
+            CHAPTER // 03
+          </span>
+          <span className="font-mono text-[10px] text-slate-500 tracking-wider uppercase">
+            FEATURED BUILDS & CASE STUDIES
+          </span>
+        </div>
         <Projects />
       </Section>
 
       {/* ACT 4: TRUST — ENGINEERING TOPOLOGY & LIFECYCLE */}
-      <Section id="engineering" className="py-6 border-t border-white/10">
+      <Section id="engineering" className="py-8 border-t border-white/10 relative">
+        <div className="flex items-center gap-2 mb-4">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-purple-400 font-bold bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20">
+            CHAPTER // 04
+          </span>
+          <span className="font-mono text-[10px] text-slate-500 tracking-wider uppercase">
+            SYSTEMS TOPOLOGY & ENGINEERING LIFECYCLE
+          </span>
+        </div>
         <EngineeringShowcase />
       </Section>
 
       {/* ACT 5: CONNECTION — CONTACT & ACTION */}
-      <Section id="contact" className="py-6 border-t border-white/10">
+      <Section id="contact" className="py-8 border-t border-white/10 relative">
+        <div className="flex items-center gap-2 mb-4">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-purple-400 font-bold bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20">
+            CHAPTER // 05
+          </span>
+          <span className="font-mono text-[10px] text-slate-500 tracking-wider uppercase">
+            DIRECT TRANSMISSION & DISPATCH
+          </span>
+        </div>
         <Contact />
       </Section>
     </div>

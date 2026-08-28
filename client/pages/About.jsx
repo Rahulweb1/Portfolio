@@ -27,6 +27,7 @@ import {
 } from "react-icons/fi";
 import TiltCard from "../components/TiltCard.jsx";
 import GlareHover from "../components/GlareHover.jsx";
+import Card3D from "../components/Card3D.jsx";
 import MaskedHeading from "../components/MaskedHeading.jsx";
 
 export default function About() {
@@ -176,10 +177,9 @@ export default function About() {
         >
           {/* Bento Card 1: Professional Internship Spotlight */}
           <motion.div variants={itemVariants}>
-            <GlareHover
-              glareColor="#a855f7"
-              glareOpacity={0.18}
-              glareAngle={-35}
+            <Card3D
+              maxTilt={10}
+              glareOpacity={0.2}
               borderRadius="1.75rem"
               className="w-full"
             >
@@ -259,7 +259,7 @@ export default function About() {
                   </div>
                 </div>
               </div>
-            </GlareHover>
+            </Card3D>
           </motion.div>
 
           {/* Bento Card 2: Academic Journey */}
@@ -272,10 +272,9 @@ export default function About() {
             </div>
 
             {/* University Degree Card */}
-            <GlareHover
-              glareColor="#a855f7"
-              glareOpacity={0.18}
-              glareAngle={-35}
+            <Card3D
+              maxTilt={10}
+              glareOpacity={0.2}
               borderRadius="1.5rem"
               className="w-full"
             >
@@ -312,7 +311,7 @@ export default function About() {
                   <span className="text-slate-300">Specialization in Web & Software Engineering</span>
                 </div>
               </div>
-            </GlareHover>
+            </Card3D>
 
             {/* Schooling 2-Column Bento Mini Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

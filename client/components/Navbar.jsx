@@ -27,24 +27,32 @@ export default function Navbar() {
   const handleNavClick = (e, item) => {
     const id = typeof item === "string" ? item : item.id;
     if (id === "home") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (window.__lenis) {
+        window.__lenis.scrollTo(0, { duration: 1.2 });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
       setOpen(false);
       return;
     }
     if (location.pathname === "/") {
       if (e?.preventDefault) e.preventDefault();
-      const el = document.getElementById(id);
-      if (el) {
-        const offset = 80;
-        const bodyRect = document.body.getBoundingClientRect().top;
-        const elementRect = el.getBoundingClientRect().top;
-        const elementPosition = elementRect - bodyRect;
-        const offsetPosition = elementPosition - offset;
+      if (window.__lenis) {
+        window.__lenis.scrollTo(`#${id}`, { offset: -70, duration: 1.4 });
+      } else {
+        const el = document.getElementById(id);
+        if (el) {
+          const offset = 70;
+          const bodyRect = document.body.getBoundingClientRect().top;
+          const elementRect = el.getBoundingClientRect().top;
+          const elementPosition = elementRect - bodyRect;
+          const offsetPosition = elementPosition - offset;
 
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: "smooth"
-        });
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: "smooth"
+          });
+        }
       }
     }
     setOpen(false);
