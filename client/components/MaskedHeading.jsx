@@ -9,14 +9,16 @@ const MaskedHeading = ({
   text = 'Designed in the details',
   tag = 'h2',
   mediaType = 'video',
-  src = '/hero.mp4',
+  src = '/projects.mp4',
   poster = '',
-  fillScale = 1.25,
-  parallax = 26,
-  drift = 18,
-  brightness = 1.05,
-  saturation = 1.2,
+  fillScale = 1.35,
+  objectPosition = 'left 25%',
+  parallax = 20,
+  drift = 14,
+  brightness = 1.25,
+  saturation = 1.35,
   grayscale = false,
+  blur = 3,
   reveal = 'rise',
   duration = 1.1,
   stagger = 0.09,
@@ -45,12 +47,29 @@ const MaskedHeading = ({
   const words = useMemo(() => String(text).split(/\s+/).filter(Boolean), [text]);
 
   const settingsRef = useRef({});
-  settingsRef.current = { fillScale, parallax, drift, brightness, saturation, grayscale, textScale };
+  settingsRef.current = { fillScale, parallax, drift, brightness, saturation, grayscale, textScale, blur };
 
-  // Ensure video autoplays smoothly
+  // Apply filters only when filter props change (NOT on every RAF frame to avoid GPU lag)
+  useEffect(() => {
+    const media = mediaRef.current;
+    if (!media) return;
+    const filterParts = [];
+    if (blur > 0) filterParts.push(`blur(${blur}px)`);
+    if (brightness !== 1) filterParts.push(`brightness(${brightness})`);
+    if (saturation !== 1) filterParts.push(`saturate(${saturation})`);
+    if (grayscale) filterParts.push('grayscale(1)');
+    media.style.filter = filterParts.join(' ');
+  }, [blur, brightness, saturation, grayscale]);
+
+  // Ensure video autoplays smoothly with high performance
   useEffect(() => {
     if (mediaType === 'video' && videoRef.current) {
-      videoRef.current.play().catch(() => {});
+      const vid = videoRef.current;
+      vid.playbackRate = 1.0;
+      const playPromise = vid.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {});
+      }
     }
   }, [mediaType, src]);
 
@@ -66,8 +85,8 @@ const MaskedHeading = ({
     const maxX = Math.max(0, ((s.fillScale - 1) / 2) * W);
     const maxY = Math.max(0, ((s.fillScale - 1) / 2) * H);
 
-    media.style.transform = `translate3d(${clamp(off.x, -maxX, maxX).toFixed(2)}px, ${clamp(off.y, -maxY, maxY).toFixed(2)}px, 0) scale(${s.fillScale})`;
-    media.style.filter = `brightness(${s.brightness}) saturate(${s.saturation})${s.grayscale ? ' grayscale(1)' : ''}`;
+    // Hardware accelerated translate3d
+    media.style.transform = `translate3d(${clamp(off.x, -maxX, maxX).toFixed(1)}px, ${clamp(off.y, -maxY, maxY).toFixed(1)}px, 0) scale(${s.fillScale})`;
   }, []);
 
   const sync = useCallback(() => {
@@ -141,8 +160,8 @@ const MaskedHeading = ({
       offsetRef.current.ty = 0;
     };
 
-    root.addEventListener('pointermove', onMove);
-    root.addEventListener('pointerleave', onLeave);
+    root.addEventListener('pointermove', onMove, { passive: true });
+    root.addEventListener('pointerleave', onLeave, { passive: true });
     raf = requestAnimationFrame(frame);
 
     return () => {
@@ -316,10 +335,11 @@ const MaskedHeading = ({
                 loop 
                 playsInline 
                 preload="auto"
+                style={{ objectPosition }}
                 onCanPlay={(e) => e.target.play().catch(() => {})}
               />
             ) : (
-              <img className="masked-heading__source" src={src} alt="" draggable={false} />
+              <img className="masked-heading__source" src={src} alt="" draggable={false} style={{ objectPosition }} />
             )}
           </span>
         </span>

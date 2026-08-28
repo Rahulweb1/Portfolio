@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiExternalLink, FiGithub, FiMaximize2, FiCpu, FiShoppingBag, FiMessageSquare, FiLayers, FiCheck } from "react-icons/fi";
-import { SiHtml5, SiCss, SiJavascript, SiReact, SiVite, SiNodedotjs, SiExpress, SiMongodb } from "react-icons/si";
+import { SiHtml5, SiCss3, SiJavascript, SiReact, SiVite, SiNodedotjs, SiExpress, SiMongodb } from "react-icons/si";
 import { TbCloud } from "react-icons/tb";
 import TiltCard from "../components/TiltCard.jsx";
 import MaskedHeading from "../components/MaskedHeading.jsx";
@@ -29,33 +29,33 @@ const projectList = [
     github: "https://github.com/Rahulweb1",
     completion: "100%",
     mockup: (
-      <div className="h-44 sm:h-52 w-full rounded-2xl bg-white/[0.02] border border-white/10 relative overflow-hidden flex items-center justify-center group-hover:border-white/25 transition duration-500">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06),transparent_70%)]" />
-        <div className="w-11/12 h-5/6 rounded-xl border border-white/10 bg-[#030712]/95 p-3 space-y-2 relative z-10 flex flex-col justify-between shadow-2xl">
+      <div className="h-44 sm:h-52 w-full rounded-2xl bg-white/[0.02] border border-white/10 relative overflow-hidden flex items-center justify-center group-hover:border-purple-500/40 transition duration-500">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.15),transparent_70%)]" />
+        <div className="w-11/12 h-5/6 rounded-xl border border-white/15 bg-[#05020c]/95 p-3 space-y-2 relative z-10 flex flex-col justify-between shadow-2xl backdrop-blur-md">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-[10px] font-mono text-gray-300 font-semibold">Store API Status: Online (200 OK)</span>
+              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]" />
+              <span className="text-[10px] font-mono text-purple-300 font-semibold">Store API Status: Online (200 OK)</span>
             </div>
-            <span className="text-[9px] font-mono text-gray-400">Node.js + MongoDB</span>
+            <span className="text-[9px] font-mono text-slate-400">Node.js + MongoDB</span>
           </div>
           <div className="grid grid-cols-3 gap-2">
             <div className="p-2 rounded-lg bg-white/5 border border-white/5 space-y-1">
-              <p className="text-[8px] font-mono text-gray-400">Products</p>
+              <p className="text-[8px] font-mono text-slate-400">Products</p>
               <p className="text-xs font-bold text-white">Dynamic</p>
             </div>
             <div className="p-2 rounded-lg bg-white/5 border border-white/5 space-y-1">
-              <p className="text-[8px] font-mono text-gray-400">Cart Sync</p>
+              <p className="text-[8px] font-mono text-slate-400">Cart Sync</p>
               <p className="text-xs font-bold text-emerald-400">Real-time</p>
             </div>
             <div className="p-2 rounded-lg bg-white/5 border border-white/5 space-y-1">
-              <p className="text-[8px] font-mono text-gray-400">Database</p>
-              <p className="text-xs font-bold text-white">MongoDB</p>
+              <p className="text-[8px] font-mono text-slate-400">Database</p>
+              <p className="text-xs font-bold text-purple-300">MongoDB</p>
             </div>
           </div>
-          <div className="flex items-center justify-between pt-1 border-t border-white/5 text-[9px] font-mono text-gray-400">
+          <div className="flex items-center justify-between pt-1 border-t border-white/5 text-[9px] font-mono text-slate-400">
             <span>Client State: Synchronized</span>
-            <span className="text-white">Active Session</span>
+            <span className="text-purple-400">Active Session</span>
           </div>
         </div>
       </div>
@@ -81,26 +81,26 @@ const projectList = [
     github: "https://github.com/Rahulweb1",
     completion: "100%",
     mockup: (
-      <div className="h-44 sm:h-52 w-full rounded-2xl bg-white/[0.02] border border-white/10 relative overflow-hidden flex items-center justify-center group-hover:border-white/25 transition duration-500">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06),transparent_70%)]" />
-        <div className="w-11/12 h-5/6 rounded-xl border border-white/10 bg-[#030712]/95 p-3 space-y-2 relative z-10 flex flex-col justify-between shadow-2xl">
+      <div className="h-44 sm:h-52 w-full rounded-2xl bg-white/[0.02] border border-white/10 relative overflow-hidden flex items-center justify-center group-hover:border-purple-500/40 transition duration-500">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.18),transparent_70%)]" />
+        <div className="w-11/12 h-5/6 rounded-xl border border-white/15 bg-[#05020c]/95 p-3 space-y-2 relative z-10 flex flex-col justify-between shadow-2xl backdrop-blur-md">
           <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
             <div className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-[10px] font-mono text-white">Stream Pipeline: Active</span>
+              <span className="h-2 w-2 rounded-full bg-purple-400 animate-pulse shadow-[0_0_8px_#c084fc]" />
+              <span className="text-[10px] font-mono text-purple-300 font-semibold">Stream Pipeline: Active</span>
             </div>
-            <span className="text-[9px] font-mono text-gray-400">Context Window 4k</span>
+            <span className="text-[9px] font-mono text-slate-400">Context Window 4k</span>
           </div>
           <div className="space-y-1.5">
-            <div className="text-[9px] font-mono text-gray-300 bg-white/5 p-2 rounded-lg border border-white/5">
+            <div className="text-[9px] font-mono text-slate-300 bg-white/5 p-2 rounded-lg border border-white/5">
               How do I optimize React re-renders in large state trees?
             </div>
-            <div className="text-[9px] font-mono text-white bg-white/10 p-2 rounded-lg ml-auto w-11/12 border border-white/10 flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-white animate-ping" />
+            <div className="text-[9px] font-mono text-white bg-purple-500/10 p-2 rounded-lg ml-auto w-11/12 border border-purple-500/20 flex items-center gap-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-purple-400 animate-ping" />
               Use memoized selectors and isolate atomic leaf components...
             </div>
           </div>
-          <div className="flex justify-between items-center text-[9px] font-mono text-gray-400">
+          <div className="flex justify-between items-center text-[9px] font-mono text-slate-400">
             <span>Latency: 45ms</span>
             <span className="text-emerald-400">Voice Synthesis Ready</span>
           </div>
@@ -128,14 +128,14 @@ const projectList = [
     github: "https://github.com/Rahulweb1",
     completion: "100%",
     mockup: (
-      <div className="h-36 w-full rounded-xl bg-white/[0.02] border border-white/10 relative overflow-hidden flex items-center justify-center group-hover:border-white/25 transition duration-300">
+      <div className="h-36 w-full rounded-xl bg-white/[0.02] border border-white/10 relative overflow-hidden flex items-center justify-center group-hover:border-purple-500/30 transition duration-300">
         <div className="flex items-center gap-4 relative z-10">
-          <div className="p-3 rounded-2xl bg-[#030712]/90 border border-white/20 flex items-center justify-center shadow-lg group-hover:-translate-y-1 transition-transform duration-300">
-            <TbCloud className="w-8 h-8 text-white animate-pulse" />
+          <div className="p-3 rounded-2xl bg-[#05020c]/90 border border-purple-500/30 flex items-center justify-center shadow-lg group-hover:-translate-y-1 transition-transform duration-300">
+            <TbCloud className="w-8 h-8 text-purple-400 animate-pulse" />
           </div>
           <div className="space-y-0.5">
             <p className="text-xl font-bold text-white tracking-tight">28°C</p>
-            <p className="text-[10px] text-gray-400 uppercase font-mono tracking-wider">Live Sensor Data</p>
+            <p className="text-[10px] text-purple-300 uppercase font-mono tracking-wider">Live Sensor Data</p>
           </div>
         </div>
       </div>
@@ -160,17 +160,17 @@ const projectList = [
     github: "https://github.com/Rahulweb1",
     completion: "100%",
     mockup: (
-      <div className="h-36 w-full rounded-xl bg-white/[0.02] border border-white/10 relative overflow-hidden flex items-center justify-center group-hover:border-white/25 transition duration-300">
-        <div className="w-16 h-16 border border-white/20 rounded-lg p-1.5 bg-[#030712]/90 flex flex-wrap gap-0.5 relative z-10 group-hover:scale-105 transition-transform duration-300">
-          <div className="w-3 h-3 bg-white rounded-sm" />
+      <div className="h-36 w-full rounded-xl bg-white/[0.02] border border-white/10 relative overflow-hidden flex items-center justify-center group-hover:border-purple-500/30 transition duration-300">
+        <div className="w-16 h-16 border border-white/20 rounded-lg p-1.5 bg-[#05020c]/90 flex flex-wrap gap-0.5 relative z-10 group-hover:scale-105 transition-transform duration-300">
+          <div className="w-3 h-3 bg-purple-400 rounded-sm" />
+          <div className="w-3 h-3 bg-transparent border border-white/40 rounded-sm" />
+          <div className="w-3 h-3 bg-purple-400 rounded-sm" />
           <div className="w-3 h-3 bg-transparent border border-white/40 rounded-sm" />
           <div className="w-3 h-3 bg-white rounded-sm" />
           <div className="w-3 h-3 bg-transparent border border-white/40 rounded-sm" />
-          <div className="w-3 h-3 bg-white rounded-sm" />
-          <div className="w-3 h-3 bg-transparent border border-white/40 rounded-sm" />
-          <div className="w-3 h-3 bg-white rounded-sm" />
-          <div className="w-3 h-3 bg-white rounded-sm" />
-          <div className="absolute left-0 w-full h-[1px] bg-white shadow-[0_0_8px_#ffffff] animate-[bounce_2.5s_infinite]" />
+          <div className="w-3 h-3 bg-purple-400 rounded-sm" />
+          <div className="w-3 h-3 bg-purple-400 rounded-sm" />
+          <div className="absolute left-0 w-full h-[1px] bg-purple-400 shadow-[0_0_8px_#c084fc] animate-[bounce_2.5s_infinite]" />
         </div>
       </div>
     )
@@ -189,21 +189,21 @@ const projectList = [
       "Semantic HTML5: Accessible markup with high contrast design tokens."
     ],
     tech: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
-    icons: [SiHtml5, SiCss, SiJavascript],
+    icons: [SiHtml5, SiCss3, SiJavascript],
     demo: "#",
     github: "https://github.com/Rahulweb1/Portfolio-main",
     completion: "100%",
     mockup: (
-      <div className="h-36 w-full rounded-xl bg-white/[0.02] border border-white/10 relative overflow-hidden flex items-center justify-center group-hover:border-white/25 transition duration-300">
-        <div className="w-5/6 h-4/5 rounded-lg border border-white/10 bg-[#030712]/90 p-2 space-y-1.5 relative z-10">
+      <div className="h-36 w-full rounded-xl bg-white/[0.02] border border-white/10 relative overflow-hidden flex items-center justify-center group-hover:border-purple-500/30 transition duration-300">
+        <div className="w-5/6 h-4/5 rounded-lg border border-white/10 bg-[#05020c]/90 p-2 space-y-1.5 relative z-10">
           <div className="flex gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+            <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
             <span className="w-1.5 h-1.5 rounded-full bg-white/60" />
-            <span className="w-1.5 h-1.5 rounded-full bg-white" />
+            <span className="w-1.5 h-1.5 rounded-full bg-purple-300" />
           </div>
-          <div className="text-[8px] font-mono text-gray-400">&lt;div class="portfolio"&gt;</div>
-          <div className="text-[8px] font-mono text-white pl-2">&lt;VanillaCraft /&gt;</div>
-          <div className="text-[8px] font-mono text-gray-400">&lt;/div&gt;</div>
+          <div className="text-[8px] font-mono text-slate-400">&lt;div class="portfolio"&gt;</div>
+          <div className="text-[8px] font-mono text-purple-300 pl-2">&lt;VanillaCraft /&gt;</div>
+          <div className="text-[8px] font-mono text-slate-400">&lt;/div&gt;</div>
         </div>
       </div>
     )
@@ -227,19 +227,28 @@ export default function Projects() {
     <div className="space-y-16">
       {/* Header */}
       <div className="space-y-4">
+        <div className="pill-badge">
+          <span className="pill-badge-tag">PORTFOLIO</span>
+          <span className="text-xs font-mono font-semibold text-purple-200 tracking-wide">
+            Featured Case Studies • Production Builds
+          </span>
+        </div>
+
         <div className="w-full">
           <MaskedHeading 
             text="Projects" 
             tag="h2"
             mediaType="video"
             src="/projects.mp4"
-            fillScale={1.25}
-            parallax={26}
+            blur={3}
+            fillScale={1.35}
+            objectPosition="left 20%"
+            parallax={20}
             reveal="rise"
             trigger="view"
-            drift={18}
-            brightness={1.15}
-            saturation={1.3}
+            drift={14}
+            brightness={1.25}
+            saturation={1.4}
             duration={1.1}
             stagger={0.09}
             align="left"
@@ -249,7 +258,7 @@ export default function Projects() {
             textScale={0.075}
           />
         </div>
-        <p className="text-gray-300 max-w-2xl text-lg leading-relaxed font-light">
+        <p className="text-slate-300 max-w-2xl text-lg leading-relaxed font-light">
           Real-world applications engineered with modern frontend craftsmanship, robust backend architectures, and production-tested API integrations.
         </p>
       </div>
@@ -262,10 +271,10 @@ export default function Projects() {
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all font-mono select-none ${
+              className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all font-mono select-none ${
                 isActive
-                  ? "bg-white text-black shadow-[0_0_20px_rgba(255,255,255,0.3)] scale-105"
-                  : "bg-white/5 text-gray-400 hover:text-white border border-white/10 hover:border-white/20"
+                  ? "bg-white text-black font-bold shadow-[0_0_25px_rgba(255,255,255,0.35)] scale-105"
+                  : "bg-white/5 text-slate-400 hover:text-white border border-white/10 hover:border-purple-500/40 backdrop-blur-md"
               }`}
             >
               {cat}
@@ -274,12 +283,12 @@ export default function Projects() {
         })}
       </div>
 
-      {/* Featured Projects Grid (Case Study Format) */}
+      {/* Featured Projects Grid */}
       {featuredProjects.length > 0 && (
         <div className="space-y-6">
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.8)]" />
-            <h3 className="text-sm font-mono uppercase tracking-widest text-gray-400 font-bold">
+            <span className="h-2 w-2 rounded-full bg-purple-400 shadow-[0_0_10px_rgba(168,85,247,0.8)]" />
+            <h3 className="text-sm font-mono uppercase tracking-widest text-slate-400 font-bold">
               Featured Case Studies
             </h3>
           </div>
@@ -294,7 +303,7 @@ export default function Projects() {
                 transition={{ duration: 0.4 }}
               >
                 <TiltCard className="h-full">
-                  <div className="group flex flex-col h-full rounded-3xl border border-white/15 bg-white/[0.03] hover:border-white/30 backdrop-blur-xl p-6 sm:p-7 transition-all duration-300 shadow-2xl relative overflow-hidden">
+                  <div className="group flex flex-col h-full rounded-3xl border border-white/10 bg-[#05020c]/80 hover:border-purple-500/40 hover:bg-[#070312]/90 backdrop-blur-2xl p-6 sm:p-7 transition-all duration-300 shadow-2xl relative overflow-hidden">
                     {/* Visual Mockup */}
                     <div className="mb-5">
                       {p.mockup}
@@ -303,35 +312,35 @@ export default function Projects() {
                     {/* Metadata Header */}
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-mono px-2.5 py-0.5 rounded-full border border-white/15 bg-white/5 text-gray-300">
+                        <span className="text-xs font-mono px-3 py-1 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300">
                           {p.category}
                         </span>
                         <span className="text-[11px] font-mono text-emerald-400 flex items-center gap-1">
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]" />
                           Verified Build
                         </span>
                       </div>
-                      <div className="flex items-center gap-2 text-gray-400">
+                      <div className="flex items-center gap-2 text-slate-400">
                         {p.icons.map((Icon, idx) => (
-                          <Icon key={idx} className="h-4 w-4 text-gray-300" />
+                          <Icon key={idx} className="h-4 w-4 text-slate-300 group-hover:text-purple-400 transition-colors" />
                         ))}
                       </div>
                     </div>
 
                     {/* Title & Value Proposition */}
-                    <h3 className="text-2xl font-bold text-white tracking-tight mb-2">
+                    <h3 className="text-2xl font-bold text-white tracking-tight mb-2 group-hover:text-purple-300 transition-colors">
                       {p.title}
                     </h3>
-                    <p className="text-sm text-gray-300 font-light leading-relaxed mb-4 flex-grow">
+                    <p className="text-sm text-slate-300 font-light leading-relaxed mb-4 flex-grow">
                       {p.valueProp}
                     </p>
 
                     {/* Architecture Bullet Highlight */}
-                    <div className="p-3.5 rounded-xl border border-white/10 bg-white/[0.02] mb-5 text-xs text-gray-300 font-mono space-y-1">
-                      <div className="text-gray-400 font-semibold flex items-center gap-1.5">
-                        <FiLayers className="text-white" /> Key Engineering Focus:
+                    <div className="p-3.5 rounded-2xl border border-white/10 bg-white/[0.02] mb-5 text-xs text-slate-300 font-mono space-y-1 backdrop-blur-md">
+                      <div className="text-purple-400 font-semibold flex items-center gap-1.5">
+                        <FiLayers className="text-purple-400" /> Key Engineering Focus:
                       </div>
-                      <p className="text-gray-200 font-light">
+                      <p className="text-slate-200 font-light">
                         {p.architecture[0]}
                       </p>
                     </div>
@@ -341,7 +350,7 @@ export default function Projects() {
                       {p.tech.map((t) => (
                         <span
                           key={t}
-                          className="text-[10px] px-2 py-0.5 rounded-md border border-white/10 bg-white/5 text-gray-300 font-mono"
+                          className="text-[10px] px-2.5 py-1 rounded-full border border-white/10 bg-white/5 text-slate-300 font-mono hover:border-purple-500/30 transition-colors"
                         >
                           {t}
                         </span>
@@ -352,9 +361,9 @@ export default function Projects() {
                     <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
                       <button
                         onClick={() => setActiveCaseStudy(p)}
-                        className="inline-flex items-center gap-1.5 text-xs font-mono text-white hover:text-gray-300 transition-colors group/btn"
+                        className="inline-flex items-center gap-1.5 text-xs font-mono text-purple-300 hover:text-purple-200 transition-colors group/btn"
                       >
-                        <FiMaximize2 className="h-3.5 w-3.5 group-hover/btn:scale-110 transition-transform" />
+                        <FiMaximize2 className="h-3.5 w-3.5 group-hover/btn:scale-110 transition-transform text-purple-400" />
                         <span>Inspect Architecture</span>
                       </button>
 
@@ -363,7 +372,7 @@ export default function Projects() {
                           href={p.github}
                           target="_blank"
                           rel="noreferrer"
-                          className="p-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/15 text-gray-300 hover:text-white transition-all"
+                          className="p-2 rounded-full border border-white/10 bg-white/5 hover:border-purple-500/30 hover:bg-white/15 text-slate-300 hover:text-white transition-all"
                           title="View Repository"
                         >
                           <FiGithub className="h-4 w-4" />
@@ -373,7 +382,7 @@ export default function Projects() {
                             href={p.demo}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-black text-xs font-bold hover:bg-gray-200 transition-all shadow-[0_0_15px_rgba(255,255,255,0.2)]"
+                            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white text-black text-xs font-bold hover:bg-purple-50 transition-all shadow-[0_0_20px_rgba(255,255,255,0.25)]"
                           >
                             <span>Demo</span>
                             <FiExternalLink className="h-3 w-3" />
@@ -393,8 +402,8 @@ export default function Projects() {
       {secondaryProjects.length > 0 && (
         <div className="space-y-6">
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-white/60" />
-            <h3 className="text-sm font-mono uppercase tracking-widest text-gray-400 font-bold">
+            <span className="h-2 w-2 rounded-full bg-purple-400/60" />
+            <h3 className="text-sm font-mono uppercase tracking-widest text-slate-400 font-bold">
               Utilities & Experiments
             </h3>
           </div>
@@ -409,30 +418,30 @@ export default function Projects() {
                 transition={{ duration: 0.3 }}
               >
                 <TiltCard className="h-full">
-                  <div className="group flex flex-col h-full rounded-2xl border border-white/10 bg-white/[0.03] hover:border-white/25 backdrop-blur-xl p-5 transition-all duration-300 shadow-xl">
+                  <div className="group flex flex-col h-full rounded-3xl border border-white/10 bg-[#05020c]/80 hover:border-purple-500/30 hover:bg-[#070312]/90 backdrop-blur-2xl p-5 transition-all duration-300 shadow-xl">
                     <div className="mb-4">
                       {p.mockup}
                     </div>
 
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-md border border-white/10 bg-white/5 text-gray-300">
+                      <span className="text-[10px] font-mono px-3 py-1 rounded-full border border-white/10 bg-white/5 text-slate-300">
                         {p.category}
                       </span>
                       <a
                         href={p.github}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-gray-400 hover:text-white transition-colors"
+                        className="text-slate-400 hover:text-purple-300 transition-colors"
                         title="GitHub"
                       >
                         <FiGithub className="h-4 w-4" />
                       </a>
                     </div>
 
-                    <h4 className="text-lg font-bold text-white tracking-tight mb-1">
+                    <h4 className="text-lg font-bold text-white tracking-tight mb-1 group-hover:text-purple-300 transition-colors">
                       {p.title}
                     </h4>
-                    <p className="text-xs text-gray-300 font-light leading-relaxed mb-4 flex-grow">
+                    <p className="text-xs text-slate-300 font-light leading-relaxed mb-4 flex-grow">
                       {p.desc}
                     </p>
 
@@ -440,7 +449,7 @@ export default function Projects() {
                       {p.tech.map((t) => (
                         <span
                           key={t}
-                          className="text-[9px] px-2 py-0.5 rounded-md border border-white/10 bg-white/5 text-gray-400 font-mono"
+                          className="text-[9px] px-2.5 py-1 rounded-full border border-white/10 bg-white/5 text-slate-400 font-mono"
                         >
                           {t}
                         </span>
@@ -450,7 +459,7 @@ export default function Projects() {
                     <div className="pt-3 border-t border-white/10 flex items-center justify-between">
                       <button
                         onClick={() => setActiveCaseStudy(p)}
-                        className="text-xs font-mono text-gray-300 hover:text-white flex items-center gap-1"
+                        className="text-xs font-mono text-purple-300 hover:text-white flex items-center gap-1"
                       >
                         <FiMaximize2 className="h-3 w-3" /> Details
                       </button>
@@ -458,7 +467,7 @@ export default function Projects() {
                         href={p.github}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-xs font-semibold text-white hover:text-gray-300 inline-flex items-center gap-1"
+                        className="text-xs font-semibold text-white hover:text-purple-300 inline-flex items-center gap-1"
                       >
                         Source <FiExternalLink className="h-3 w-3" />
                       </a>

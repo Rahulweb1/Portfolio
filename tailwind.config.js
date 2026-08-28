@@ -11,6 +11,15 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["'Inter'", "-apple-system", "BlinkMacSystemFont", "'Segoe UI'", "Roboto", "sans-serif"],
+        body: ["'Inter'", "-apple-system", "BlinkMacSystemFont", "'Segoe UI'", "Roboto", "sans-serif"],
+        display: ["'Unbounded'", "sans-serif"],
+        heading: ["'Unbounded'", "sans-serif"],
+        unbounded: ["'Unbounded'", "sans-serif"],
+        bricolage: ["'Bricolage Grotesque'", "sans-serif"],
+        mono: ["'JetBrains Mono'", "monospace"],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -73,9 +82,6 @@ export default {
         "accordion-up": {
           from: {
             height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
           },
         },
       },

@@ -1,94 +1,71 @@
 /** @import must precede all other statements */
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  /**
-   * Tailwind CSS theme
-   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
-   * A different format will require also updating the theme in tailwind.config.ts.
-  */
   :root {
-    --background: 222 47% 4%;
+    --background: 275 80% 3%;
     --foreground: 210 40% 98%;
 
-    --card: 222 47% 6%;
+    --card: 275 60% 5%;
     --card-foreground: 210 40% 98%;
 
-    --popover: 222 47% 6%;
+    --popover: 275 60% 5%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 260 100% 66%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 270 95% 65%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 190 95% 45%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 250 85% 65%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 217.2 32.6% 15%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 275 30% 15%;
+    --muted-foreground: 270 20% 70%;
 
-    --accent: 330 95% 60%;
+    --accent: 280 100% 70%;
     --accent-foreground: 210 40% 98%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 217.2 32.6% 15%;
-    --input: 217.2 32.6% 15%;
-    --ring: 260 100% 66%;
+    --border: 275 30% 16%;
+    --input: 275 30% 16%;
+    --ring: 270 95% 65%;
 
     --radius: 1rem;
-
-    --sidebar-background: 222 47% 4%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 260 100% 66%;
-    --sidebar-primary-foreground: 222.2 47.4% 11.2%;
-    --sidebar-accent: 217.2 32.6% 15%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 217.2 32.6% 15%;
-    --sidebar-ring: 260 100% 66%;
   }
 
   .dark {
-    --background: 222 47% 4%;
+    --background: 275 80% 3%;
     --foreground: 210 40% 98%;
 
-    --card: 222 47% 6%;
+    --card: 275 60% 5%;
     --card-foreground: 210 40% 98%;
 
-    --popover: 222 47% 6%;
+    --popover: 275 60% 5%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 260 100% 66%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 270 95% 65%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 190 95% 45%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 250 85% 65%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 217.2 32.6% 15%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 275 30% 15%;
+    --muted-foreground: 270 20% 70%;
 
-    --accent: 330 95% 60%;
+    --accent: 280 100% 70%;
     --accent-foreground: 210 40% 98%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 217.2 32.6% 15%;
-    --input: 217.2 32.6% 15%;
-    --ring: 260 100% 66%;
-
-    --sidebar-background: 222 47% 4%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 260 100% 66%;
-    --sidebar-primary-foreground: 222.2 47.4% 11.2%;
-    --sidebar-accent: 217.2 32.6% 15%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 217.2 32.6% 15%;
-    --sidebar-ring: 260 100% 66%;
+    --border: 275 30% 16%;
+    --input: 275 30% 16%;
+    --ring: 270 95% 65%;
   }
 }
 
@@ -98,56 +75,121 @@
   }
 
   body {
-    @apply bg-[#030712] text-foreground;
-    font-family: 'Outfit', sans-serif;
+    @apply bg-[#030108] text-[#f1f5f9];
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    letter-spacing: -0.011em;
+    line-height: 1.6;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', sans-serif;
+  p {
+    color: #cbd5e1; /* high-visibility slate-300 */
+    line-height: 1.68;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Unbounded', sans-serif;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+  }
+
+  h4, h5, h6 {
+    font-family: 'Bricolage Grotesque', 'Unbounded', sans-serif;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  .font-unbounded {
+    font-family: 'Unbounded', sans-serif;
+  }
+
+  .font-bricolage {
+    font-family: 'Bricolage Grotesque', sans-serif;
+  }
+
+  .font-inter {
+    font-family: 'Inter', sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
   }
 }
 
-/* Custom animations */
-@keyframes float {
-  0% { transform: translateY(0px) }
-  50% { transform: translateY(-20px) }
-  100% { transform: translateY(0px) }
+/* React Bits style pill components */
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 0 25px rgba(147, 51, 234, 0.25);
 }
 
-/* Ambient Floating Backing Glows */
-.ambient-glow-1 {
-  background: radial-gradient(circle at center, rgba(99, 102, 241, 0.22) 0%, transparent 70%);
-  animation: float-glow-1 25s ease-in-out infinite;
+.pill-badge-tag {
+  background: #ffffff;
+  color: #000000;
+  font-family: 'Unbounded', monospace;
+  font-weight: 800;
+  font-size: 0.6rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 9999px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.ambient-glow-2 {
-  background: radial-gradient(circle at center, rgba(236, 72, 153, 0.16) 0%, transparent 70%);
-  animation: float-glow-2 30s ease-in-out infinite;
+/* Glassmorphism cards */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
 }
 
-.ambient-glow-3 {
-  background: radial-gradient(circle at center, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
-  animation: float-glow-3 35s ease-in-out infinite;
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.glass-panel-hover:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(168, 85, 247, 0.35);
+  box-shadow: 0 12px 40px 0 rgba(147, 51, 234, 0.2);
+  transform: translateY(-2px);
 }
 
-@keyframes float-glow-1 {
-  0% { transform: translate(0px, 0px) scale(1); }
-  33% { transform: translate(40px, -60px) scale(1.15); }
-  66% { transform: translate(-30px, 30px) scale(0.9); }
-  100% { transform: translate(0px, 0px) scale(1); }
+/* Glow effects */
+.glow-purple {
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.35);
 }
 
-@keyframes float-glow-2 {
-  0% { transform: translate(0px, 0px) scale(1); }
-  33% { transform: translate(-50px, 40px) scale(0.85); }
-  66% { transform: translate(40px, -30px) scale(1.1); }
-  100% { transform: translate(0px, 0px) scale(1); }
+.glow-white {
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
 }
 
-@keyframes float-glow-3 {
-  0% { transform: translate(0px, 0px) scale(1); }
-  50% { transform: translate(30px, -50px) scale(1.15); }
-  100% { transform: translate(0px, 0px) scale(1); }
+.text-gradient-purple {
+  background: linear-gradient(135deg, #ffffff 25%, #e9d5ff 60%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #030108;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+  border: 2px solid #030108;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.5);
 }
 
 @layer base { 

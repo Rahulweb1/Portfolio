@@ -1,27 +1,27 @@
-import Beams from "./Beams.jsx";
+import DarkVeil from "./DarkVeil.jsx";
 
 export default function AnimatedBackground() {
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#030712]">
-      {/* Full Page Black & White Beams Background */}
-      <div className="absolute inset-0 w-full h-full opacity-80">
-        <Beams
-          beamWidth={2.5}
-          beamHeight={16}
-          beamNumber={14}
-          lightColor="#ffffff"
-          speed={1.8}
-          noiseIntensity={1.8}
-          scale={0.22}
-          rotation={0}
+    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#030108]">
+      {/* DarkVeil Full Page WebGL Canvas */}
+      <div className="absolute inset-0 w-full h-full opacity-90">
+        <DarkVeil
+          hueShift={0}
+          noiseIntensity={0.02}
+          scanlineIntensity={0.02}
+          speed={0.4}
+          scanlineFrequency={0.2}
+          warpAmount={0.22}
+          resolutionScale={1}
         />
       </div>
 
-      {/* Subtle Black/Dark Vignette Overlay to maintain maximum text contrast */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#030712]/40 via-transparent to-[#030712]/80 pointer-events-none" />
-      
-      {/* Subtle Minimal Grid Overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_at_center,transparent_30%,black)] pointer-events-none" />
+      {/* Atmospheric Violet Ambient Radiance */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[45rem] h-[30rem] rounded-full bg-purple-600/15 blur-[160px] pointer-events-none" />
+      <div className="absolute -bottom-32 left-1/4 w-[35rem] h-[35rem] rounded-full bg-indigo-600/10 blur-[180px] pointer-events-none" />
+
+      {/* Subtle Dark Contrast Vignette */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#030108]/50 via-transparent to-[#030108]/90 pointer-events-none" />
     </div>
   );
 }
