@@ -15,21 +15,21 @@
   inset: 0;
   background: linear-gradient(
     var(--gh-angle),
-    hsla(0, 0%, 0%, 0) 60%,
-    var(--gh-rgba) 70%,
-    hsla(0, 0%, 0%, 0),
+    hsla(0, 0%, 0%, 0) 55%,
+    var(--gh-rgba) 65%,
+    hsla(0, 0%, 0%, 0) 75%,
     hsla(0, 0%, 0%, 0) 100%
   );
-  transition: var(--gh-duration) ease;
+  transition: var(--gh-duration) cubic-bezier(0.16, 1, 0.3, 1);
   background-size:
     var(--gh-size) var(--gh-size),
     100% 100%;
   background-repeat: no-repeat;
   background-position:
-    -100% -100%,
+    -120% -120%,
     0 0;
   pointer-events: none;
-  z-index: 20;
+  z-index: 30;
 }
 
 .glare-hover:hover {
@@ -38,7 +38,7 @@
 
 .glare-hover:hover::before {
   background-position:
-    100% 100%,
+    140% 140%,
     0 0;
 }
 
@@ -47,8 +47,8 @@
 }
 
 .glare-hover--play-once:hover::before {
-  transition: var(--gh-duration) ease;
+  transition: var(--gh-duration) cubic-bezier(0.16, 1, 0.3, 1);
   background-position:
-    100% 100%,
+    140% 140%,
     0 0;
 }

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { FiMail, FiPhone, FiGithub, FiLinkedin, FiMapPin, FiSend, FiCheck, FiCopy, FiMessageSquare } from "react-icons/fi";
-import TiltCard from "../components/TiltCard.jsx";
+import GlareHover from "../components/GlareHover.jsx";
 import MaskedHeading from "../components/MaskedHeading.jsx";
 import MagneticButton from "../components/MagneticButton.jsx";
 
@@ -73,7 +73,12 @@ export default function Contact() {
       <div className="grid gap-10 lg:grid-cols-12">
         {/* Left Column: Direct Communication Channels */}
         <div className="lg:col-span-5 space-y-6">
-          <TiltCard>
+          <GlareHover
+            borderRadius="1.5rem"
+            glareOpacity={0.35}
+            glareColor="#ffffff"
+            className="w-full"
+          >
             <div className="p-6 sm:p-7 rounded-3xl border border-white/10 bg-[#05020c]/85 hover:border-purple-500/30 backdrop-blur-2xl shadow-2xl space-y-6">
               <h3 className="text-xl font-bold text-white flex items-center gap-2">
                 <FiMessageSquare className="text-purple-400" /> Direct Channels
@@ -161,12 +166,17 @@ export default function Contact() {
                 <span>Erode, Tamil Nadu, India • UTC+5:30 (IST)</span>
               </div>
             </div>
-          </TiltCard>
+          </GlareHover>
         </div>
 
         {/* Right Column: Direct Note Dispatcher */}
         <div className="lg:col-span-7">
-          <TiltCard>
+          <GlareHover
+            borderRadius="1.5rem"
+            glareOpacity={0.35}
+            glareColor="#ffffff"
+            className="w-full"
+          >
             <div className="p-6 sm:p-8 rounded-3xl border border-white/10 bg-[#05020c]/85 hover:border-purple-500/30 backdrop-blur-2xl shadow-2xl space-y-6">
               <div>
                 <h3 className="text-xl font-bold text-white">Send a Direct Message</h3>
@@ -242,7 +252,7 @@ export default function Contact() {
                 </MagneticButton>
               </form>
             </div>
-          </TiltCard>
+          </GlareHover>
         </div>
       </div>
     </div>

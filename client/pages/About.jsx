@@ -25,7 +25,6 @@ import {
   FiTrendingUp,
   FiCompass
 } from "react-icons/fi";
-import TiltCard from "../components/TiltCard.jsx";
 import GlareHover from "../components/GlareHover.jsx";
 import Card3D from "../components/Card3D.jsx";
 import MaskedHeading from "../components/MaskedHeading.jsx";
@@ -125,7 +124,7 @@ export default function About() {
   };
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-10">
       {/* Header Section */}
       <div className="space-y-4">
         <div className="pill-badge">
@@ -316,38 +315,52 @@ export default function About() {
             {/* Schooling 2-Column Bento Mini Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* HSC */}
-              <div className="p-5 rounded-2xl border border-white/10 bg-[#05020c]/80 hover:border-purple-500/30 backdrop-blur-xl transition-all duration-300 flex flex-col justify-between space-y-3 group shadow-xl">
-                <div className="flex justify-between items-center">
-                  <span className="text-xs font-mono text-purple-300 bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20 font-bold">
-                    Higher Secondary (12th)
-                  </span>
-                  <span className="text-sm font-mono text-purple-300 font-bold">61%</span>
+              <GlareHover
+                borderRadius="1rem"
+                glareOpacity={0.35}
+                glareColor="#ffffff"
+                className="w-full h-full"
+              >
+                <div className="p-5 w-full h-full rounded-2xl border border-white/10 bg-[#05020c]/80 hover:border-purple-500/30 backdrop-blur-xl transition-all duration-300 flex flex-col justify-between space-y-3 group shadow-xl">
+                  <div className="flex justify-between items-center">
+                    <span className="text-xs font-mono text-purple-300 bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20 font-bold">
+                      Higher Secondary (12th)
+                    </span>
+                    <span className="text-sm font-mono text-purple-300 font-bold">61%</span>
+                  </div>
+                  <div>
+                    <h5 className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">Ashram Matric Hr. Sec. School</h5>
+                    <p className="text-xs text-slate-400 font-mono mt-0.5">Erode, Tamil Nadu</p>
+                  </div>
+                  <div className="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                    <div className="bg-purple-400 h-full w-[61%] rounded-full shadow-[0_0_8px_#a855f7]" />
+                  </div>
                 </div>
-                <div>
-                  <h5 className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">Ashram Matric Hr. Sec. School</h5>
-                  <p className="text-xs text-slate-400 font-mono mt-0.5">Erode, Tamil Nadu</p>
-                </div>
-                <div className="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-purple-400 h-full w-[61%] rounded-full shadow-[0_0_8px_#a855f7]" />
-                </div>
-              </div>
+              </GlareHover>
 
               {/* SSLC */}
-              <div className="p-5 rounded-2xl border border-white/10 bg-[#05020c]/80 hover:border-purple-500/30 backdrop-blur-xl transition-all duration-300 flex flex-col justify-between space-y-3 group shadow-xl">
-                <div className="flex justify-between items-center">
-                  <span className="text-xs font-mono text-purple-200 bg-purple-500/15 px-2.5 py-0.5 rounded-full border border-purple-500/30 font-bold shadow-[0_0_10px_rgba(168,85,247,0.2)]">
-                    Secondary (10th)
-                  </span>
-                  <span className="text-sm font-mono text-purple-200 font-bold">93%</span>
+              <GlareHover
+                borderRadius="1rem"
+                glareOpacity={0.35}
+                glareColor="#ffffff"
+                className="w-full h-full"
+              >
+                <div className="p-5 w-full h-full rounded-2xl border border-white/10 bg-[#05020c]/80 hover:border-purple-500/30 backdrop-blur-xl transition-all duration-300 flex flex-col justify-between space-y-3 group shadow-xl">
+                  <div className="flex justify-between items-center">
+                    <span className="text-xs font-mono text-purple-200 bg-purple-500/15 px-2.5 py-0.5 rounded-full border border-purple-500/30 font-bold shadow-[0_0_10px_rgba(168,85,247,0.2)]">
+                      Secondary (10th)
+                    </span>
+                    <span className="text-sm font-mono text-purple-200 font-bold">93%</span>
+                  </div>
+                  <div>
+                    <h5 className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">Ashram Matric Hr. Sec. School</h5>
+                    <p className="text-xs text-slate-400 font-mono mt-0.5">Erode, Tamil Nadu</p>
+                  </div>
+                  <div className="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
+                    <div className="bg-gradient-to-r from-purple-500 via-purple-400 to-indigo-400 h-full w-[93%] rounded-full shadow-[0_0_8px_#c084fc]" />
+                  </div>
                 </div>
-                <div>
-                  <h5 className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">Ashram Matric Hr. Sec. School</h5>
-                  <p className="text-xs text-slate-400 font-mono mt-0.5">Erode, Tamil Nadu</p>
-                </div>
-                <div className="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-gradient-to-r from-purple-500 via-purple-400 to-indigo-400 h-full w-[93%] rounded-full shadow-[0_0_8px_#c084fc]" />
-                </div>
-              </div>
+              </GlareHover>
             </div>
           </motion.div>
         </motion.div>
@@ -362,131 +375,152 @@ export default function About() {
         >
           {/* Bento Card 3: Interactive Skills Capsule Deck */}
           <motion.div variants={itemVariants}>
-            <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-[#080415]/95 via-[#05020c]/90 to-[#030108]/95 backdrop-blur-2xl p-6 sm:p-7 shadow-2xl space-y-6 relative overflow-hidden">
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400">
-                    <FiCpu className="h-5 w-5" />
+            <GlareHover
+              borderRadius="1.5rem"
+              glareOpacity={0.35}
+              glareColor="#ffffff"
+              className="w-full"
+            >
+              <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-[#080415]/95 via-[#05020c]/90 to-[#030108]/95 backdrop-blur-2xl p-6 sm:p-7 shadow-2xl space-y-6 relative overflow-hidden">
+                <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-2 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400">
+                      <FiCpu className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-white">Technical Proficiencies</h3>
+                      <p className="text-[11px] font-mono text-slate-400">Core Engineering DNA</p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-white">Technical Proficiencies</h3>
-                    <p className="text-[11px] font-mono text-slate-400">Core Engineering DNA</p>
-                  </div>
+                  <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-purple-300">
+                    Interactive
+                  </span>
                 </div>
-                <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-purple-300">
-                  Interactive
-                </span>
-              </div>
 
-              {/* Skills Interactive List */}
-              <div className="space-y-2.5">
-                {coreSkills.map(({ icon: Icon, label, level, desc, color, badge }) => {
-                  const isSelected = activeSkill === label;
-                  return (
-                    <div
-                      key={label}
-                      onClick={() => setActiveSkill(label)}
-                      className={`p-3.5 rounded-2xl border transition-all cursor-pointer select-none ${
-                        isSelected 
-                          ? "border-purple-500/50 bg-[#0c061e] shadow-[0_0_25px_rgba(168,85,247,0.2)]" 
-                          : "border-white/5 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.05]"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between mb-1.5">
-                        <div className="flex items-center gap-3">
-                          <div className="p-2 rounded-xl bg-white/5 border border-white/10">
-                            <Icon className={`h-4 w-4 ${color}`} />
+                {/* Skills Interactive List */}
+                <div className="space-y-2.5">
+                  {coreSkills.map(({ icon: Icon, label, level, desc, color, badge }) => {
+                    const isSelected = activeSkill === label;
+                    return (
+                      <div
+                        key={label}
+                        onClick={() => setActiveSkill(label)}
+                        className={`p-3.5 rounded-2xl border transition-all cursor-pointer select-none ${
+                          isSelected 
+                            ? "border-purple-500/50 bg-[#0c061e] shadow-[0_0_25px_rgba(168,85,247,0.2)]" 
+                            : "border-white/5 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.05]"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between mb-1.5">
+                          <div className="flex items-center gap-3">
+                            <div className="p-2 rounded-xl bg-white/5 border border-white/10">
+                              <Icon className={`h-4 w-4 ${color}`} />
+                            </div>
+                            <div>
+                              <span className="text-sm font-bold text-white block">{label}</span>
+                              <span className="text-[10px] font-mono text-purple-300 block">{badge}</span>
+                            </div>
                           </div>
-                          <div>
-                            <span className="text-sm font-bold text-white block">{label}</span>
-                            <span className="text-[10px] font-mono text-purple-300 block">{badge}</span>
-                          </div>
+                          <span className="text-xs font-mono font-bold text-slate-300">{level}</span>
                         </div>
-                        <span className="text-xs font-mono font-bold text-slate-300">{level}</span>
+
+                        {isSelected && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: "auto" }}
+                            exit={{ opacity: 0, height: 0 }}
+                            className="pt-2 mt-2 border-t border-white/10 text-xs text-slate-300 font-light leading-relaxed"
+                          >
+                            {desc}
+                          </motion.div>
+                        )}
                       </div>
+                    );
+                  })}
+                </div>
 
-                      {isSelected && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: "auto" }}
-                          exit={{ opacity: 0, height: 0 }}
-                          className="pt-2 mt-2 border-t border-white/10 text-xs text-slate-300 font-light leading-relaxed"
-                        >
-                          {desc}
-                        </motion.div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+                {/* Developer Toolbelt Grid */}
+                <div className="pt-3 border-t border-white/10 space-y-3">
+                  <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold flex items-center gap-1.5">
+                    <FiTerminal className="text-purple-400" /> Developer Environment & Toolchain
+                  </h4>
 
-              {/* Developer Toolbelt Grid */}
-              <div className="pt-3 border-t border-white/10 space-y-3">
-                <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold flex items-center gap-1.5">
-                  <FiTerminal className="text-purple-400" /> Developer Environment & Toolchain
-                </h4>
-
-                <div className="grid grid-cols-2 gap-2.5">
-                  {toolsList.map(({ icon: Icon, label, role, color }) => (
-                    <div
-                      key={label}
-                      className="p-3 rounded-xl border border-white/10 bg-white/5 hover:border-purple-500/30 hover:bg-purple-500/10 transition-all flex items-center gap-2.5 text-white"
-                    >
-                      <Icon className={`h-4 w-4 flex-shrink-0 ${color}`} />
-                      <div className="truncate">
-                        <span className="text-xs font-bold block truncate">{label}</span>
-                        <span className="text-[10px] text-slate-400 block truncate">{role}</span>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    {toolsList.map(({ icon: Icon, label, role, color }) => (
+                      <div
+                        key={label}
+                        className="p-3 rounded-xl border border-white/10 bg-white/5 hover:border-purple-500/30 hover:bg-purple-500/10 transition-all flex items-center gap-2.5 text-white"
+                      >
+                        <Icon className={`h-4 w-4 flex-shrink-0 ${color}`} />
+                        <div className="truncate">
+                          <span className="text-xs font-bold block truncate">{label}</span>
+                          <span className="text-[10px] text-slate-400 block truncate">{role}</span>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
+            </GlareHover>
           </motion.div>
 
           {/* Bento Card 4: Workshop & Specialized Training */}
           <motion.div variants={itemVariants}>
-            <div className="p-5 rounded-2xl border border-white/10 bg-[#05020c]/85 hover:border-purple-500/40 hover:bg-[#070312]/95 backdrop-blur-xl transition-all duration-300 space-y-2.5 shadow-xl group">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="p-1.5 rounded-lg bg-purple-500/15 text-purple-300">
-                    <FiAward className="h-4 w-4" />
+            <GlareHover
+              borderRadius="1rem"
+              glareOpacity={0.35}
+              glareColor="#ffffff"
+              className="w-full"
+            >
+              <div className="p-5 rounded-2xl border border-white/10 bg-[#05020c]/85 hover:border-purple-500/40 hover:bg-[#070312]/95 backdrop-blur-xl transition-all duration-300 space-y-2.5 shadow-xl group">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div className="p-1.5 rounded-lg bg-purple-500/15 text-purple-300">
+                      <FiAward className="h-4 w-4" />
+                    </div>
+                    <h4 className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
+                      Deep Learning for NLP Workshop
+                    </h4>
                   </div>
-                  <h4 className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
-                    Deep Learning for NLP Workshop
-                  </h4>
+                  <span className="text-[11px] font-mono text-purple-300 bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20 font-bold">
+                    10/2023
+                  </span>
                 </div>
-                <span className="text-[11px] font-mono text-purple-300 bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20 font-bold">
-                  10/2023
-                </span>
+                <p className="text-xs text-slate-300 font-light leading-relaxed pl-8">
+                  <strong className="text-white font-medium">NIT Trichy</strong> • Intensive immersion in neural network tokenization, linguistic embeddings, and attention transformers.
+                </p>
               </div>
-              <p className="text-xs text-slate-300 font-light leading-relaxed pl-8">
-                <strong className="text-white font-medium">NIT Trichy</strong> • Intensive immersion in neural network tokenization, linguistic embeddings, and attention transformers.
-              </p>
-            </div>
+            </GlareHover>
           </motion.div>
 
           {/* Bento Card 5: Official Authenticity Stamp */}
           <motion.div variants={itemVariants}>
-            <div className="p-5 rounded-2xl border border-white/10 bg-[#05020c]/85 backdrop-blur-xl space-y-3 shadow-xl">
-              <div className="flex items-center justify-between">
-                <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                  <FiCheckCircle className="text-purple-400" /> Authenticity Declaration
-                </h4>
-                <span className="text-[10px] font-mono text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded-full border border-purple-500/20">
-                  Signed
-                </span>
+            <GlareHover
+              borderRadius="1rem"
+              glareOpacity={0.35}
+              glareColor="#ffffff"
+              className="w-full"
+            >
+              <div className="p-5 rounded-2xl border border-white/10 bg-[#05020c]/85 backdrop-blur-xl space-y-3 shadow-xl">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                    <FiCheckCircle className="text-purple-400" /> Authenticity Declaration
+                  </h4>
+                  <span className="text-[10px] font-mono text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded-full border border-purple-500/20">
+                    Signed
+                  </span>
+                </div>
+                <p className="text-xs text-slate-300 leading-relaxed font-light italic">
+                  "I hereby declare that all academic credentials, professional experiences, and technical accomplishments mentioned herein are authentic and up to date."
+                </p>
+                <div className="flex justify-between items-center pt-2.5 border-t border-white/10 text-[11px] font-mono text-slate-400">
+                  <span className="flex items-center gap-1">
+                    <FiMapPin className="h-3 w-3 text-purple-400" /> Erode, Tamil Nadu, India
+                  </span>
+                  <span className="text-white font-bold tracking-widest uppercase">RAHUL K</span>
+                </div>
               </div>
-              <p className="text-xs text-slate-300 leading-relaxed font-light italic">
-                "I hereby declare that all academic credentials, professional experiences, and technical accomplishments mentioned herein are authentic and up to date."
-              </p>
-              <div className="flex justify-between items-center pt-2.5 border-t border-white/10 text-[11px] font-mono text-slate-400">
-                <span className="flex items-center gap-1">
-                  <FiMapPin className="h-3 w-3 text-purple-400" /> Erode, Tamil Nadu, India
-                </span>
-                <span className="text-white font-bold tracking-widest uppercase">RAHUL K</span>
-              </div>
-            </div>
+            </GlareHover>
           </motion.div>
         </motion.div>
 

@@ -1,27 +1,16 @@
-import DarkVeil from "./DarkVeil.jsx";
-
 export default function AnimatedBackground() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#030108]">
-      {/* DarkVeil Full Page WebGL Canvas */}
-      <div className="absolute inset-0 w-full h-full opacity-90">
-        <DarkVeil
-          hueShift={0}
-          noiseIntensity={0.02}
-          scanlineIntensity={0.02}
-          speed={0.4}
-          scanlineFrequency={0.2}
-          warpAmount={0.22}
-          resolutionScale={1}
-        />
-      </div>
+      {/* ── High-Performance Ambient Glows (Smooth 60+ FPS, Zero GPU Lag) ── */}
+      <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[55rem] h-[35rem] rounded-full bg-purple-600/12 blur-[140px] pointer-events-none" />
+      <div className="absolute top-[40%] -left-32 w-[35rem] h-[35rem] rounded-full bg-indigo-600/10 blur-[160px] pointer-events-none" />
+      <div className="absolute top-[70%] -right-32 w-[40rem] h-[40rem] rounded-full bg-cyan-600/8 blur-[160px] pointer-events-none" />
 
-      {/* Atmospheric Violet Ambient Radiance */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[45rem] h-[30rem] rounded-full bg-purple-600/15 blur-[160px] pointer-events-none" />
-      <div className="absolute -bottom-32 left-1/4 w-[35rem] h-[35rem] rounded-full bg-indigo-600/10 blur-[180px] pointer-events-none" />
+      {/* ── Subtle Geometric Cyber Grid ── */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff04_1px,transparent_1px),linear-gradient(to_bottom,#ffffff04_1px,transparent_1px)] bg-[size:64px_64px] pointer-events-none" />
 
-      {/* Subtle Dark Contrast Vignette */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#030108]/50 via-transparent to-[#030108]/90 pointer-events-none" />
+      {/* ── Deep Vignette ── */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#030108]/40 via-transparent to-[#030108]/90 pointer-events-none" />
     </div>
   );
 }

@@ -2,7 +2,8 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiLayers, FiDatabase, FiServer, FiShield, FiCode, FiZap, FiGitBranch, FiActivity } from "react-icons/fi";
 import { SiReact, SiNodedotjs, SiExpress, SiMongodb, SiJavascript } from "react-icons/si";
-import TiltCard from "./TiltCard.jsx";
+import Card3D from "./Card3D.jsx";
+import GlareHover from "./GlareHover.jsx";
 import MaskedHeading from "./MaskedHeading.jsx";
 
 const architecturalTiers = [
@@ -178,7 +179,7 @@ export default function EngineeringShowcase() {
             exit={{ opacity: 0, y: -15 }}
             transition={{ duration: 0.3 }}
           >
-            <TiltCard>
+            <Card3D maxTilt={5} glareOpacity={0.15}>
               <div className="p-6 sm:p-8 rounded-3xl border border-white/10 bg-[#05020c]/85 hover:border-purple-500/30 backdrop-blur-2xl shadow-2xl space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5">
                   <div className="space-y-1">
@@ -215,7 +216,7 @@ export default function EngineeringShowcase() {
                   </div>
                 </div>
               </div>
-            </TiltCard>
+            </Card3D>
           </motion.div>
         </AnimatePresence>
       </div>
@@ -233,32 +234,39 @@ export default function EngineeringShowcase() {
           {lifecyclePhases.map((phase) => {
             const Icon = phase.icon;
             return (
-              <div
+              <GlareHover
                 key={phase.step}
-                className="p-5 rounded-2xl border border-white/10 bg-[#05020c]/70 hover:border-purple-500/40 hover:bg-[#070312]/90 backdrop-blur-xl transition-all duration-300 flex flex-col justify-between space-y-4 group shadow-xl"
+                borderRadius="1rem"
+                glareOpacity={0.35}
+                glareColor="#ffffff"
+                className="w-full h-full"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-2xl font-black font-mono text-purple-400/80 group-hover:text-purple-300 transition-colors">
-                    {phase.step}
-                  </span>
-                  <div className="p-2 rounded-xl bg-white/5 border border-white/10 group-hover:scale-110 transition-transform">
-                    <Icon className="h-4 w-4 text-purple-400" />
+                <div
+                  className="p-5 w-full h-full rounded-2xl border border-white/10 bg-[#05020c]/70 hover:border-purple-500/40 hover:bg-[#070312]/90 backdrop-blur-xl transition-all duration-300 flex flex-col justify-between space-y-4 group shadow-xl"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-2xl font-black font-mono text-purple-400/80 group-hover:text-purple-300 transition-colors">
+                      {phase.step}
+                    </span>
+                    <div className="p-2 rounded-xl bg-white/5 border border-white/10 group-hover:scale-110 transition-transform">
+                      <Icon className="h-4 w-4 text-purple-400" />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <h4 className="text-base font-bold text-white group-hover:text-purple-300 transition-colors">
+                      {phase.phase}
+                    </h4>
+                    <p className="text-xs text-slate-300 font-light leading-relaxed">
+                      {phase.focus}
+                    </p>
+                  </div>
+
+                  <div className="w-full h-1 bg-white/5 rounded-full overflow-hidden">
+                    <div className={`h-full bg-gradient-to-r ${phase.color} w-full opacity-60 group-hover:opacity-100 transition-opacity`} />
                   </div>
                 </div>
-
-                <div className="space-y-1.5">
-                  <h4 className="text-base font-bold text-white group-hover:text-purple-300 transition-colors">
-                    {phase.phase}
-                  </h4>
-                  <p className="text-xs text-slate-300 font-light leading-relaxed">
-                    {phase.focus}
-                  </p>
-                </div>
-
-                <div className="w-full h-1 bg-white/5 rounded-full overflow-hidden">
-                  <div className={`h-full bg-gradient-to-r ${phase.color} w-full opacity-60 group-hover:opacity-100 transition-opacity`} />
-                </div>
-              </div>
+              </GlareHover>
             );
           })}
         </div>

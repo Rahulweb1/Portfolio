@@ -2,16 +2,16 @@ import './GlareHover.css';
 
 const GlareHover = ({
   width = '100%',
-  height = '100%',
+  height = 'auto',
   background = 'transparent',
-  borderRadius = '1rem',
+  borderRadius = '1.5rem',
   borderColor = 'transparent',
   children,
   glareColor = '#ffffff',
-  glareOpacity = 0.35,
-  glareAngle = -45,
-  glareSize = 250,
-  transitionDuration = 650,
+  glareOpacity = 0.3,
+  glareAngle = -30,
+  glareSize = 300,
+  transitionDuration = 800,
   playOnce = false,
   className = '',
   style = {}

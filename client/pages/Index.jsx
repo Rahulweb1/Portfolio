@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import About from "./About.jsx";
 import Projects from "./Projects.jsx";
 import Contact from "./Contact.jsx";
@@ -8,23 +8,20 @@ import { Section } from "../components/Section.jsx";
 import HeroShowcaseBox from "../components/HeroShowcaseBox.jsx";
 import MaskedHeading from "../components/MaskedHeading.jsx";
 import ScrollReveal from "../components/ScrollReveal.jsx";
-import GlareHover from "../components/GlareHover.jsx";
 import Card3D from "../components/Card3D.jsx";
 import MagneticButton from "../components/MagneticButton.jsx";
+
 import { 
   FiArrowRight, 
   FiGithub, 
   FiMail, 
   FiPhone, 
-  FiCpu, 
-  FiBookmark, 
-  FiAward, 
   FiMapPin, 
   FiChevronDown, 
-  FiCheck,
   FiExternalLink,
-  FiCode,
-  FiLayers
+  FiLayers,
+  FiBookmark,
+  FiAward
 } from "react-icons/fi";
 
 const titles = [
@@ -36,7 +33,6 @@ const titles = [
 export default function Index() {
   const [titleIdx, setTitleIdx] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [copiedPhone, setCopiedPhone] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -50,30 +46,6 @@ export default function Index() {
     navigator.clipboard.writeText("rahulkandasamy7@gmail.com");
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
-  };
-
-  const handleCopyPhone = (e) => {
-    e.preventDefault();
-    navigator.clipboard.writeText("7708598139");
-    setCopiedPhone(true);
-    setTimeout(() => setCopiedPhone(false), 2000);
-  };
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.08 }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { y: 22, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: { type: "spring", stiffness: 85, damping: 15 }
-    }
   };
 
   const scrollToSection = (id) => {
@@ -94,9 +66,26 @@ export default function Index() {
     }
   };
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.08 }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { y: 20, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: { type: "spring", stiffness: 85, damping: 15 }
+    }
+  };
+
   return (
     <div className="relative space-y-24 md:space-y-36">
-      {/* ACT 1: ARRIVAL — HERO SECTION */}
+      {/* ── ACT 1: ARRIVAL — HERO SECTION (2-Column Classic Flagship) ── */}
       <Section id="home" className="pt-6 md:pt-12 pb-8 relative">
         {/* Subtle Chapter Counter Accent */}
         <div className="flex items-center gap-2 mb-3">
@@ -117,10 +106,10 @@ export default function Index() {
             initial="hidden"
             animate="visible"
           >
-            {/* Ambient Background Aura behind Title */}
+            {/* Ambient Background Aura */}
             <div className="absolute -top-12 -left-12 w-80 h-80 bg-purple-600/20 rounded-full blur-[100px] pointer-events-none" />
 
-            {/* React Bits Style Pill Status Badge */}
+            {/* Status Badge */}
             <motion.div variants={itemVariants} className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 backdrop-blur-2xl shadow-[0_0_30px_rgba(168,85,247,0.25)] select-none">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
@@ -292,7 +281,7 @@ export default function Index() {
               </Card3D>
             </motion.div>
             
-            {/* Magnetic High-Impact Action Row */}
+            {/* Magnetic Action Row */}
             <motion.div 
               variants={itemVariants}
               className="pt-3 flex flex-wrap items-center gap-4"
