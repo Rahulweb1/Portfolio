@@ -1,6 +1,8 @@
 .masked-heading {
   position: relative;
   width: 100%;
+  max-width: 100%;
+  overflow: hidden;
   margin: 0;
   padding: 0;
   text-wrap: balance;
@@ -10,6 +12,8 @@
 
 .masked-heading__measure {
   display: block;
+  max-width: 100%;
+  overflow: hidden;
   background: linear-gradient(135deg, #ffffff 20%, #e9d5ff 55%, #c084fc 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -43,6 +47,8 @@
   position: absolute;
   inset: 0;
   display: block;
+  max-width: 100%;
+  overflow: hidden;
   pointer-events: none;
   filter: drop-shadow(0 0 30px rgba(168, 85, 247, 0.35));
 }
@@ -50,12 +56,16 @@
 .masked-heading__clip {
   position: absolute;
   inset: 0;
+  max-width: 100%;
+  overflow: hidden;
   display: block;
 }
 
 .masked-heading__media {
   position: absolute;
   inset: 0;
+  max-width: 100%;
+  overflow: hidden;
   display: block;
   will-change: transform, filter;
   transform: translateZ(0);

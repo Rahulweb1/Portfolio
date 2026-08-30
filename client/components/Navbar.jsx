@@ -97,8 +97,9 @@ export default function Navbar() {
         {/* Right CTA pill button */}
         <div className="hidden md:flex items-center gap-3">
           <button
+            type="button"
             onClick={(e) => handleNavClick(e, "contact")}
-            className="px-4 py-1.5 rounded-full bg-white text-black text-xs font-bold hover:bg-purple-100 transition-all shadow-[0_0_20px_rgba(255,255,255,0.25)] flex items-center gap-1"
+            className="btn-primary !px-4 !py-1.5 !text-xs"
           >
             <span>Let's Talk</span>
             <FiArrowUpRight className="h-3 w-3" />
@@ -107,8 +108,9 @@ export default function Navbar() {
 
         {/* Mobile menu toggle */}
         <button
+          type="button"
           onClick={() => setOpen((v) => !v)}
-          className="md:hidden p-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-colors text-white"
+          className="md:hidden btn-icon !p-2"
           aria-label="Toggle Menu"
         >
           {open ? <FiX className="h-4 w-4" /> : <FiMenu className="h-4 w-4" />}

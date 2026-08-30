@@ -59,8 +59,9 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
             </div>
 
             <button
+              type="button"
               onClick={onClose}
-              className="p-2 rounded-full border border-white/10 bg-white/5 hover:bg-white/15 text-gray-400 hover:text-white transition-all"
+              className="btn-icon"
               aria-label="Close modal"
             >
               <FiX className="h-5 w-5" />
@@ -72,19 +73,19 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
             {/* The Challenge & Solution */}
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="p-4 rounded-2xl border border-white/10 bg-white/[0.02]">
-                <h4 className="text-xs font-mono uppercase tracking-wider text-gray-400 mb-2 flex items-center gap-1.5">
-                  <FiLayers className="text-white" /> The Problem
+                <h4 className="text-xs font-mono font-bold text-slate-300 mb-2 flex items-center gap-1.5">
+                  <FiLayers className="text-purple-400" /> The Problem
                 </h4>
-                <p className="text-sm text-gray-300 leading-relaxed font-light">
+                <p className="text-sm text-slate-300 leading-relaxed font-light">
                   {project.problem || "Bridging responsive UI performance with modular, scalable data flow."}
                 </p>
               </div>
 
               <div className="p-4 rounded-2xl border border-white/10 bg-white/[0.02]">
-                <h4 className="text-xs font-mono uppercase tracking-wider text-gray-400 mb-2 flex items-center gap-1.5">
-                  <FiCheckCircle className="text-white" /> Engineering Solution
+                <h4 className="text-xs font-mono font-bold text-slate-300 mb-2 flex items-center gap-1.5">
+                  <FiCheckCircle className="text-purple-400" /> Engineering Solution
                 </h4>
-                <p className="text-sm text-gray-300 leading-relaxed font-light">
+                <p className="text-sm text-slate-300 leading-relaxed font-light">
                   {project.solution || "Architected modern responsive components with streamlined state and asynchronous API integrations."}
                 </p>
               </div>
@@ -93,13 +94,13 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
             {/* Architecture Highlights */}
             {project.architecture && (
               <div className="p-5 rounded-2xl border border-white/10 bg-white/[0.03] space-y-3">
-                <h4 className="text-xs font-mono uppercase tracking-wider text-white font-bold flex items-center gap-2">
-                  <FiServer className="text-white" /> Architecture & Key Decisions
+                <h4 className="text-xs font-mono font-bold text-white flex items-center gap-2">
+                  <FiServer className="text-purple-400" /> Architecture & Key Decisions
                 </h4>
-                <ul className="space-y-2 text-sm text-gray-300 font-light">
+                <ul className="space-y-2 text-sm text-slate-300 font-light">
                   {project.architecture.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-white mt-2 flex-shrink-0" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-purple-400 mt-2 flex-shrink-0" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -109,14 +110,14 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
 
             {/* Tech Stack Matrix */}
             <div className="space-y-2">
-              <h4 className="text-xs font-mono uppercase tracking-wider text-gray-400">
+              <h4 className="text-xs font-mono font-bold text-slate-400">
                 Technologies & Tools Applied
               </h4>
               <div className="flex flex-wrap gap-2">
                 {project.tech.map((t) => (
                   <span
                     key={t}
-                    className="text-xs px-3 py-1.5 rounded-xl border border-white/10 bg-white/5 text-gray-200 font-mono"
+                    className="text-xs px-3 py-1.5 rounded-full border border-white/10 bg-white/5 text-slate-300 font-mono"
                   >
                     {t}
                   </span>
@@ -132,7 +133,7 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
                     href={project.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/20 bg-white/5 hover:bg-white/15 text-white text-sm font-semibold transition-all"
+                    className="btn-secondary !text-xs"
                   >
                     <FiGithub className="h-4 w-4" /> Source Code
                   </a>
@@ -142,15 +143,16 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
                     href={project.demo}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-black hover:bg-gray-200 text-sm font-bold transition-all shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+                    className="btn-primary !px-5 !py-2.5 !text-xs"
                   >
                     <FiExternalLink className="h-4 w-4" /> Launch App
                   </a>
                 )}
               </div>
               <button
+                type="button"
                 onClick={onClose}
-                className="text-xs font-mono text-gray-400 hover:text-white transition-colors"
+                className="btn-ghost !px-3 !py-1.5"
               >
                 Close (Esc)
               </button>

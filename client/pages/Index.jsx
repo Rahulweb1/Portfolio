@@ -89,11 +89,11 @@ export default function Index() {
       <Section id="home" className="pt-6 md:pt-12 pb-8 relative">
         {/* Subtle Chapter Counter Accent */}
         <div className="flex items-center gap-2 mb-3">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-purple-400 font-bold bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20">
-            CHAPTER // 01
+          <span className="font-mono text-xs text-purple-300 font-bold bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20">
+            Chapter // 01
           </span>
-          <span className="font-mono text-[10px] text-slate-500 tracking-wider uppercase">
-            ARRIVAL & IDENTITY
+          <span className="font-mono text-xs text-slate-400 tracking-wider">
+            Arrival & Identity
           </span>
         </div>
 
@@ -143,7 +143,7 @@ export default function Index() {
                 weight={900}
                 tracking={-0.035}
                 lineHeight={1.02}
-                textScale={0.14}
+                textScale={0.10}
               />
             </motion.div>
             
@@ -175,8 +175,9 @@ export default function Index() {
             <motion.div variants={itemVariants} className="flex flex-wrap gap-2.5 pt-1">
               {/* Email Capsule */}
               <button
+                type="button"
                 onClick={handleCopyEmail}
-                className="group px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] hover:border-purple-500/40 hover:bg-purple-500/10 backdrop-blur-xl transition-all duration-200 flex items-center gap-2 text-xs font-mono text-slate-300 hover:text-white cursor-pointer"
+                className="btn-ghost group"
                 title="Click to copy email"
               >
                 <FiMail className="text-purple-400 group-hover:scale-110 transition-transform" />
@@ -187,7 +188,7 @@ export default function Index() {
               {/* Phone Capsule */}
               <a
                 href="tel:+917708598139"
-                className="group px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] hover:border-purple-500/40 hover:bg-purple-500/10 backdrop-blur-xl transition-all duration-200 flex items-center gap-2 text-xs font-mono text-slate-300 hover:text-white cursor-pointer"
+                className="btn-ghost group"
               >
                 <FiPhone className="text-purple-400 group-hover:scale-110 transition-transform" />
                 <span>+91 77085 98139</span>
@@ -198,7 +199,7 @@ export default function Index() {
                 href="https://github.com/Rahulweb1" 
                 target="_blank" 
                 rel="noreferrer"
-                className="group px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] hover:border-purple-500/40 hover:bg-purple-500/10 backdrop-blur-xl transition-all duration-200 flex items-center gap-2 text-xs font-mono text-slate-300 hover:text-white cursor-pointer"
+                className="btn-ghost group"
               >
                 <FiGithub className="text-purple-400 group-hover:scale-110 transition-transform" />
                 <span>Rahulweb1</span>
@@ -206,7 +207,7 @@ export default function Index() {
               </a>
 
               {/* Location Capsule */}
-              <div className="px-3.5 py-1.5 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-xl flex items-center gap-2 text-xs font-mono text-slate-400 select-none">
+              <div className="btn-ghost select-none !cursor-default opacity-80">
                 <FiMapPin className="text-purple-400" />
                 <span>Erode, TN, India</span>
               </div>
@@ -228,11 +229,11 @@ export default function Index() {
                     <div className="p-1.5 rounded-lg bg-purple-500/15 text-purple-300">
                       <FiLayers className="w-3.5 h-3.5" />
                     </div>
-                    <span className="text-[10px] uppercase font-mono tracking-wider text-slate-400 font-bold">Stack</span>
+                    <span className="text-xs font-mono font-bold text-slate-400">Stack</span>
                   </div>
                   <div>
                     <p className="text-sm font-bold text-white">MERN Arch</p>
-                    <p className="text-[10px] font-mono text-purple-300">React • Node • Mongo</p>
+                    <p className="text-xs font-mono text-purple-300">React • Node • Mongo</p>
                   </div>
                 </div>
               </Card3D>
@@ -248,11 +249,11 @@ export default function Index() {
                     <div className="p-1.5 rounded-lg bg-purple-500/15 text-purple-300">
                       <FiBookmark className="w-3.5 h-3.5" />
                     </div>
-                    <span className="text-[10px] uppercase font-mono tracking-wider text-slate-400 font-bold">Education</span>
+                    <span className="text-xs font-mono font-bold text-slate-400">Education</span>
                   </div>
                   <div>
                     <p className="text-sm font-bold text-white">B.Tech IT '26</p>
-                    <p className="text-[10px] font-mono text-purple-300">GPA: 7.00 • ESEC</p>
+                    <p className="text-xs font-mono text-purple-300">GPA 7.00 • ESEC</p>
                   </div>
                 </div>
               </Card3D>
@@ -268,27 +269,27 @@ export default function Index() {
                     <div className="p-1.5 rounded-lg bg-purple-500/15 text-purple-300">
                       <FiAward className="w-3.5 h-3.5" />
                     </div>
-                    <span className="text-[10px] uppercase font-mono tracking-wider text-slate-400 font-bold">Status</span>
+                    <span className="text-xs font-mono font-bold text-slate-400">Status</span>
                   </div>
                   <div>
                     <p className="text-sm font-bold text-purple-300 flex items-center gap-1.5">
                       <span className="h-2 w-2 rounded-full bg-purple-400 animate-pulse shadow-[0_0_8px_#c084fc]" />
                       Open to Hire
                     </p>
-                    <p className="text-[10px] font-mono text-slate-400">Immediate Start</p>
+                    <p className="text-xs font-mono text-slate-400">Immediate Start</p>
                   </div>
                 </div>
               </Card3D>
             </motion.div>
             
-            {/* Magnetic Action Row */}
+            {/* Action Row */}
             <motion.div 
               variants={itemVariants}
               className="pt-3 flex flex-wrap items-center gap-4"
             >
               <MagneticButton
                 onClick={() => scrollToSection("projects")}
-                className="group rounded-full px-8 py-4 font-bold text-black bg-white hover:bg-purple-50 transition-all shadow-[0_0_35px_rgba(255,255,255,0.35)] hover:shadow-[0_0_45px_rgba(168,85,247,0.6)] flex items-center gap-2.5 text-sm cursor-pointer"
+                className="btn-primary !px-8 !py-4 group"
               >
                 <span>Explore Case Studies</span>
                 <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
@@ -298,7 +299,7 @@ export default function Index() {
                 href="https://github.com/Rahulweb1" 
                 target="_blank" 
                 rel="noreferrer" 
-                className="rounded-full px-8 py-4 font-bold bg-white/5 hover:bg-white/10 border border-white/15 hover:border-purple-500/50 backdrop-blur-2xl transition-all text-white hover:text-purple-300 flex items-center gap-2.5 text-sm shadow-xl cursor-pointer"
+                className="btn-secondary !px-8 !py-4 !text-sm"
               >
                 <FiGithub className="h-4 w-4" />
                 <span>GitHub Repositories</span>
@@ -306,8 +307,9 @@ export default function Index() {
               </MagneticButton>
 
               <button
+                type="button"
                 onClick={() => scrollToSection("about")}
-                className="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-white transition-colors group px-4 py-3 rounded-full bg-white/[0.02] border border-white/10 hover:border-purple-500/30 backdrop-blur-md cursor-pointer"
+                className="btn-ghost !px-4 !py-3 group"
               >
                 <span className="h-2 w-2 rounded-full bg-purple-400 group-hover:scale-125 transition-transform shadow-[0_0_6px_#c084fc]" />
                 <span>Discover Craft</span>
@@ -347,11 +349,11 @@ export default function Index() {
       {/* ACT 2: DISCOVERY — ABOUT & COMPETENCIES */}
       <Section id="about" className="py-8 border-t border-white/10 relative">
         <div className="flex items-center gap-2 mb-4">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-purple-400 font-bold bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20">
-            CHAPTER // 02
+          <span className="font-mono text-xs text-purple-300 font-bold bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20">
+            Chapter // 02
           </span>
-          <span className="font-mono text-[10px] text-slate-500 tracking-wider uppercase">
-            ORIGIN & TECHNICAL DNA
+          <span className="font-mono text-xs text-slate-400 tracking-wider">
+            Origin & Technical DNA
           </span>
         </div>
         <About />
@@ -360,11 +362,11 @@ export default function Index() {
       {/* ACT 3: PROOF — PROJECTS & CASE STUDIES */}
       <Section id="projects" className="py-8 border-t border-white/10 relative">
         <div className="flex items-center gap-2 mb-4">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-purple-400 font-bold bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20">
-            CHAPTER // 03
+          <span className="font-mono text-xs text-purple-300 font-bold bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20">
+            Chapter // 03
           </span>
-          <span className="font-mono text-[10px] text-slate-500 tracking-wider uppercase">
-            FEATURED BUILDS & CASE STUDIES
+          <span className="font-mono text-xs text-slate-400 tracking-wider">
+            Featured Builds & Case Studies
           </span>
         </div>
         <Projects />
@@ -373,11 +375,11 @@ export default function Index() {
       {/* ACT 4: TRUST — ENGINEERING TOPOLOGY & LIFECYCLE */}
       <Section id="engineering" className="py-8 border-t border-white/10 relative">
         <div className="flex items-center gap-2 mb-4">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-purple-400 font-bold bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20">
-            CHAPTER // 04
+          <span className="font-mono text-xs text-purple-300 font-bold bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20">
+            Chapter // 04
           </span>
-          <span className="font-mono text-[10px] text-slate-500 tracking-wider uppercase">
-            SYSTEMS TOPOLOGY & ENGINEERING LIFECYCLE
+          <span className="font-mono text-xs text-slate-400 tracking-wider">
+            Systems Topology & Engineering Lifecycle
           </span>
         </div>
         <EngineeringShowcase />
@@ -386,11 +388,11 @@ export default function Index() {
       {/* ACT 5: CONNECTION — CONTACT & ACTION */}
       <Section id="contact" className="py-8 border-t border-white/10 relative">
         <div className="flex items-center gap-2 mb-4">
-          <span className="font-mono text-[10px] uppercase tracking-widest text-purple-400 font-bold bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20">
-            CHAPTER // 05
+          <span className="font-mono text-xs text-purple-300 font-bold bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20">
+            Chapter // 05
           </span>
-          <span className="font-mono text-[10px] text-slate-500 tracking-wider uppercase">
-            DIRECT TRANSMISSION & DISPATCH
+          <span className="font-mono text-xs text-slate-400 tracking-wider">
+            Direct Transmission & Dispatch
           </span>
         </div>
         <Contact />

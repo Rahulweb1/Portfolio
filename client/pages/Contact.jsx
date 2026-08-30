@@ -85,23 +85,28 @@ export default function Contact() {
               </h3>
 
               <div className="space-y-3">
-                {/* Email Card with Clipboard Copy */}
+                {/* Email Card (Consistent Prominent Card) */}
                 <div className="p-4 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-purple-500/40 hover:bg-[#070312]/90 transition-all flex items-center justify-between group">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400">
+                  <a 
+                    href="mailto:rahulkandasamy7@gmail.com" 
+                    className="flex items-center gap-3 flex-grow"
+                  >
+                    <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 group-hover:scale-105 transition-transform">
                       <FiMail className="h-5 w-5" />
                     </div>
                     <div>
                       <span className="text-xs font-mono text-slate-400 block">Primary Email</span>
-                      <a href="mailto:rahulkandasamy7@gmail.com" className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
+                      <span className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
                         rahulkandasamy7@gmail.com
-                      </a>
+                      </span>
                     </div>
-                  </div>
+                  </a>
                   <button
+                    type="button"
                     onClick={handleCopyEmail}
-                    className="p-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-all"
+                    className="btn-icon !p-2 ml-2"
                     title="Copy Email"
+                    aria-label="Copy Email"
                   >
                     {copiedEmail ? <FiCheck className="h-4 w-4 text-emerald-400" /> : <FiCopy className="h-4 w-4" />}
                   </button>
@@ -112,7 +117,7 @@ export default function Contact() {
                   href="tel:+917708598139"
                   className="p-4 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-purple-500/40 hover:bg-[#070312]/90 transition-all flex items-center gap-3 group"
                 >
-                  <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400">
+                  <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 group-hover:scale-105 transition-transform">
                     <FiPhone className="h-5 w-5" />
                   </div>
                   <div>
@@ -130,7 +135,7 @@ export default function Contact() {
                   rel="noreferrer"
                   className="p-4 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-purple-500/40 hover:bg-[#070312]/90 transition-all flex items-center gap-3 group"
                 >
-                  <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400">
+                  <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 group-hover:scale-105 transition-transform">
                     <FiGithub className="h-5 w-5" />
                   </div>
                   <div>
@@ -143,18 +148,18 @@ export default function Contact() {
 
                 {/* LinkedIn */}
                 <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/rahul-k-631153319/"
                   target="_blank"
                   rel="noreferrer"
                   className="p-4 rounded-2xl border border-white/10 bg-white/[0.02] hover:border-purple-500/40 hover:bg-[#070312]/90 transition-all flex items-center gap-3 group"
                 >
-                  <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400">
+                  <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400 group-hover:scale-105 transition-transform">
                     <FiLinkedin className="h-5 w-5" />
                   </div>
                   <div>
                     <span className="text-xs font-mono text-slate-400 block">Professional Network</span>
                     <span className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
-                      Connect on LinkedIn
+                      linkedin.com/in/rahul-k-631153319
                     </span>
                   </div>
                 </a>
@@ -211,23 +216,31 @@ export default function Contact() {
                   </div>
                 </div>
 
-                <div className="space-y-1.5">
-                  <label className="text-xs font-mono text-slate-300 block">Discussion Topic</label>
-                  <div className="flex flex-wrap gap-2">
-                    {["Frontend Development", "Full Stack MERN", "Job Opportunity", "General Query"].map((topic) => (
-                      <button
-                        type="button"
-                        key={topic}
-                        onClick={() => setFormData({ ...formData, topic })}
-                        className={`text-xs px-3 py-1.5 rounded-full border transition-all ${
-                          formData.topic === topic
-                            ? "bg-white text-black font-bold shadow-[0_0_20px_rgba(255,255,255,0.3)]"
-                            : "bg-white/5 text-slate-400 border-white/10 hover:border-purple-500/30"
-                        }`}
-                      >
-                        {topic}
-                      </button>
-                    ))}
+                <div className="space-y-2">
+                  <label id="topic-label" className="text-xs font-mono text-slate-300 block">Discussion Topic (Select One)</label>
+                  <div className="flex flex-wrap gap-2.5 p-2 bg-[#05020c]/90 rounded-2xl border border-white/10" role="radiogroup" aria-labelledby="topic-label">
+                    {["Frontend Development", "Full Stack MERN", "Job Opportunity", "General Query"].map((topic) => {
+                      const isSelected = formData.topic === topic;
+                      return (
+                        <button
+                          type="button"
+                          key={topic}
+                          onClick={() => setFormData({ ...formData, topic })}
+                          role="radio"
+                          aria-checked={isSelected}
+                          className={`py-2 px-3.5 rounded-full font-mono text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer select-none ${
+                            isSelected
+                              ? "bg-white text-black font-bold shadow-[0_0_20px_rgba(255,255,255,0.4)] border border-white scale-105"
+                              : "bg-white/5 text-slate-300 border border-white/10 hover:border-purple-500/50 hover:bg-purple-500/10 hover:text-white"
+                          }`}
+                        >
+                          <span className={`h-2.5 w-2.5 rounded-full flex-shrink-0 transition-all ${
+                            isSelected ? "bg-purple-600 ring-2 ring-purple-300 scale-110" : "border-2 border-white/40 bg-transparent"
+                          }`} />
+                          <span>{topic}</span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
@@ -239,13 +252,13 @@ export default function Contact() {
                     placeholder="Describe your project, question, or opportunity..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl border border-white/10 bg-white/5 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 text-sm transition-all resize-none"
+                    className="w-full px-4 py-2.5 rounded-2xl border border-white/10 bg-white/5 text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 text-sm transition-all resize-none"
                   />
                 </div>
 
                 <MagneticButton
                   type="submit"
-                  className="w-full py-3.5 rounded-full bg-white text-black font-bold hover:bg-purple-50 transition-all flex items-center justify-center gap-2 shadow-[0_0_30px_rgba(255,255,255,0.25)] text-sm"
+                  className="btn-primary w-full !py-3.5 shadow-[0_0_30px_rgba(255,255,255,0.25)]"
                 >
                   <FiSend className="h-4 w-4" />
                   <span>{formSubmitted ? "Dispatching..." : "Send Note via Mail Client"}</span>

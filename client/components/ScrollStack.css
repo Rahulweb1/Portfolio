@@ -1,0 +1,30 @@
+.scroll-stack-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 2rem;
+}
+
+.scroll-stack-sticky-item {
+  position: sticky;
+  width: 100%;
+  will-change: transform;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.scroll-stack-card-wrapper {
+  position: relative;
+  width: 100%;
+  border-radius: 28px;
+  /* 100% solid dark opaque background so underneath card words are completely concealed */
+  background: #080318;
+  background-color: #080318;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.95), 0 0 35px rgba(168, 85, 247, 0.12);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.scroll-stack-card-wrapper:hover {
+  border-color: rgba(168, 85, 247, 0.4);
+  box-shadow: 0 30px 75px rgba(0, 0, 0, 0.98), 0 0 45px rgba(168, 85, 247, 0.2);
+}

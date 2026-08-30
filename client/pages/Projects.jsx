@@ -1,22 +1,22 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   FiExternalLink, 
   FiGithub, 
   FiMaximize2, 
   FiLayers, 
-  FiChevronLeft, 
-  FiChevronRight,
   FiSliders,
   FiGrid,
-  FiPlay,
-  FiPause
+  FiArrowDown,
+  FiCode,
+  FiCpu
 } from "react-icons/fi";
-import { SiHtml5, SiCss3, SiJavascript, SiReact, SiVite, SiNodedotjs, SiExpress, SiMongodb } from "react-icons/si";
+import { SiHtml5, SiCss as SiCss3, SiJavascript, SiReact, SiVite, SiNodedotjs, SiExpress, SiMongodb } from "react-icons/si";
 import { TbCloud } from "react-icons/tb";
 import Card3D from "../components/Card3D.jsx";
 import MaskedHeading from "../components/MaskedHeading.jsx";
 import ProjectCaseStudyModal from "../components/ProjectCaseStudyModal.jsx";
+import ScrollStack, { ScrollStackItem } from "../components/ScrollStack.jsx";
 
 const projectList = [
   // 1st: Developer Web Showcase
@@ -39,33 +39,33 @@ const projectList = [
     github: "https://github.com/Rahulweb1/Portfolio-main",
     completion: "100%",
     mockup: (
-      <div className="h-44 sm:h-48 w-full rounded-2xl bg-white/[0.02] border border-white/10 relative overflow-hidden flex items-center justify-center group-hover:border-purple-500/40 transition duration-500">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.15),transparent_70%)]" />
-        <div className="w-11/12 h-5/6 rounded-xl border border-white/15 bg-[#05020c]/95 p-3 space-y-2 relative z-10 flex flex-col justify-between shadow-2xl backdrop-blur-md">
+      <div className="h-44 sm:h-52 w-full rounded-2xl bg-white/[0.02] border border-white/10 relative overflow-hidden flex items-center justify-center group-hover:border-purple-500/40 transition duration-500">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.18),transparent_70%)]" />
+        <div className="w-11/12 h-5/6 rounded-xl border border-white/15 bg-[#05020c]/95 p-3.5 space-y-2 relative z-10 flex flex-col justify-between shadow-2xl backdrop-blur-md">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]" />
-              <span className="text-[10px] font-mono text-purple-300 font-semibold">Web Performance: Optimal (100%)</span>
+              <span className="text-xs font-mono text-purple-300 font-semibold">Web Performance: 100%</span>
             </div>
-            <span className="text-[9px] font-mono text-slate-400">HTML5 • CSS3 • JavaScript</span>
+            <span className="text-xs font-mono text-slate-400">HTML5 • CSS3 • JavaScript</span>
           </div>
           <div className="grid grid-cols-3 gap-2">
             <div className="p-2 rounded-lg bg-white/5 border border-white/5 space-y-1">
-              <p className="text-[8px] font-mono text-slate-400">Lighthouse</p>
+              <p className="text-xs font-mono text-slate-400">Lighthouse</p>
               <p className="text-xs font-bold text-emerald-400">100 / 100</p>
             </div>
             <div className="p-2 rounded-lg bg-white/5 border border-white/5 space-y-1">
-              <p className="text-[8px] font-mono text-slate-400">Bundle Size</p>
+              <p className="text-xs font-mono text-slate-400">Bundle Size</p>
               <p className="text-xs font-bold text-purple-300">12 KB</p>
             </div>
             <div className="p-2 rounded-lg bg-white/5 border border-white/5 space-y-1">
-              <p className="text-[8px] font-mono text-slate-400">Load Time</p>
+              <p className="text-xs font-mono text-slate-400">Load Time</p>
               <p className="text-xs font-bold text-white">0.2s</p>
             </div>
           </div>
-          <div className="flex items-center justify-between pt-1 border-t border-white/5 text-[9px] font-mono text-slate-400">
+          <div className="flex items-center justify-between pt-1 border-t border-white/5 text-xs font-mono text-slate-400">
             <span>Architecture: Semantic Standards</span>
-            <span className="text-purple-400">Production Ready</span>
+            <span className="text-purple-400 font-semibold">Production Ready</span>
           </div>
         </div>
       </div>
@@ -91,33 +91,33 @@ const projectList = [
     github: "https://github.com/Rahulweb1",
     completion: "100%",
     mockup: (
-      <div className="h-44 sm:h-48 w-full rounded-2xl bg-white/[0.02] border border-white/10 relative overflow-hidden flex items-center justify-center group-hover:border-purple-500/40 transition duration-500">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.15),transparent_70%)]" />
-        <div className="w-11/12 h-5/6 rounded-xl border border-white/15 bg-[#05020c]/95 p-3 space-y-2 relative z-10 flex flex-col justify-between shadow-2xl backdrop-blur-md">
+      <div className="h-44 sm:h-52 w-full rounded-2xl bg-white/[0.02] border border-white/10 relative overflow-hidden flex items-center justify-center group-hover:border-purple-500/40 transition duration-500">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.18),transparent_70%)]" />
+        <div className="w-11/12 h-5/6 rounded-xl border border-white/15 bg-[#05020c]/95 p-3.5 space-y-2 relative z-10 flex flex-col justify-between shadow-2xl backdrop-blur-md">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]" />
-              <span className="text-[10px] font-mono text-purple-300 font-semibold">Store API Status: Online (200 OK)</span>
+              <span className="text-xs font-mono text-purple-300 font-semibold">Store API: 200 OK</span>
             </div>
-            <span className="text-[9px] font-mono text-slate-400">Node.js + MongoDB</span>
+            <span className="text-xs font-mono text-slate-400">Node.js + MongoDB</span>
           </div>
           <div className="grid grid-cols-3 gap-2">
             <div className="p-2 rounded-lg bg-white/5 border border-white/5 space-y-1">
-              <p className="text-[8px] font-mono text-slate-400">Products</p>
+              <p className="text-xs font-mono text-slate-400">Products</p>
               <p className="text-xs font-bold text-white">Dynamic</p>
             </div>
             <div className="p-2 rounded-lg bg-white/5 border border-white/5 space-y-1">
-              <p className="text-[8px] font-mono text-slate-400">Cart Sync</p>
+              <p className="text-xs font-mono text-slate-400">Cart Sync</p>
               <p className="text-xs font-bold text-emerald-400">Real-time</p>
             </div>
             <div className="p-2 rounded-lg bg-white/5 border border-white/5 space-y-1">
-              <p className="text-[8px] font-mono text-slate-400">Database</p>
+              <p className="text-xs font-mono text-slate-400">Database</p>
               <p className="text-xs font-bold text-purple-300">MongoDB</p>
             </div>
           </div>
-          <div className="flex items-center justify-between pt-1 border-t border-white/5 text-[9px] font-mono text-slate-400">
+          <div className="flex items-center justify-between pt-1 border-t border-white/5 text-xs font-mono text-slate-400">
             <span>Client State: Synchronized</span>
-            <span className="text-purple-400">Active Session</span>
+            <span className="text-purple-400 font-semibold">Active Session</span>
           </div>
         </div>
       </div>
@@ -143,33 +143,33 @@ const projectList = [
     github: "https://github.com/Rahulweb1",
     completion: "100%",
     mockup: (
-      <div className="h-44 sm:h-48 w-full rounded-2xl bg-white/[0.02] border border-white/10 relative overflow-hidden flex items-center justify-center group-hover:border-purple-500/40 transition duration-500">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.15),transparent_70%)]" />
-        <div className="w-11/12 h-5/6 rounded-xl border border-white/15 bg-[#05020c]/95 p-3 space-y-2 relative z-10 flex flex-col justify-between shadow-2xl backdrop-blur-md">
+      <div className="h-44 sm:h-52 w-full rounded-2xl bg-white/[0.02] border border-white/10 relative overflow-hidden flex items-center justify-center group-hover:border-purple-500/40 transition duration-500">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.18),transparent_70%)]" />
+        <div className="w-11/12 h-5/6 rounded-xl border border-white/15 bg-[#05020c]/95 p-3.5 space-y-2 relative z-10 flex flex-col justify-between shadow-2xl backdrop-blur-md">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-sky-400 animate-pulse shadow-[0_0_8px_#38bdf8]" />
-              <span className="text-[10px] font-mono text-purple-300 font-semibold">Sensor Grid: Connected (200 OK)</span>
+              <span className="text-xs font-mono text-purple-300 font-semibold">Sensor Grid: 200 OK</span>
             </div>
-            <span className="text-[9px] font-mono text-slate-400">OpenWeather API</span>
+            <span className="text-xs font-mono text-slate-400">OpenWeather API</span>
           </div>
           <div className="grid grid-cols-3 gap-2">
             <div className="p-2 rounded-lg bg-white/5 border border-white/5 space-y-1">
-              <p className="text-[8px] font-mono text-slate-400">Temperature</p>
+              <p className="text-xs font-mono text-slate-400">Temperature</p>
               <p className="text-xs font-bold text-white">28°C</p>
             </div>
             <div className="p-2 rounded-lg bg-white/5 border border-white/5 space-y-1">
-              <p className="text-[8px] font-mono text-slate-400">Humidity</p>
+              <p className="text-xs font-mono text-slate-400">Humidity</p>
               <p className="text-xs font-bold text-sky-400">64%</p>
             </div>
             <div className="p-2 rounded-lg bg-white/5 border border-white/5 space-y-1">
-              <p className="text-[8px] font-mono text-slate-400">Wind Speed</p>
+              <p className="text-xs font-mono text-slate-400">Wind Speed</p>
               <p className="text-xs font-bold text-purple-300">12 km/h</p>
             </div>
           </div>
-          <div className="flex items-center justify-between pt-1 border-t border-white/5 text-[9px] font-mono text-slate-400">
+          <div className="flex items-center justify-between pt-1 border-t border-white/5 text-xs font-mono text-slate-400">
             <span>Location: Auto-Resolved GPS</span>
-            <span className="text-purple-400">Live Telemetry</span>
+            <span className="text-purple-400 font-semibold">Live Telemetry</span>
           </div>
         </div>
       </div>
@@ -194,33 +194,33 @@ const projectList = [
     github: "https://github.com/Rahulweb1",
     completion: "100%",
     mockup: (
-      <div className="h-44 sm:h-48 w-full rounded-2xl bg-white/[0.02] border border-white/10 relative overflow-hidden flex items-center justify-center group-hover:border-purple-500/40 transition duration-500">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.15),transparent_70%)]" />
-        <div className="w-11/12 h-5/6 rounded-xl border border-white/15 bg-[#05020c]/95 p-3 space-y-2 relative z-10 flex flex-col justify-between shadow-2xl backdrop-blur-md">
+      <div className="h-44 sm:h-52 w-full rounded-2xl bg-white/[0.02] border border-white/10 relative overflow-hidden flex items-center justify-center group-hover:border-purple-500/40 transition duration-500">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.18),transparent_70%)]" />
+        <div className="w-11/12 h-5/6 rounded-xl border border-white/15 bg-[#05020c]/95 p-3.5 space-y-2 relative z-10 flex flex-col justify-between shadow-2xl backdrop-blur-md">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-purple-400 animate-pulse shadow-[0_0_8px_#c084fc]" />
-              <span className="text-[10px] font-mono text-purple-300 font-semibold">QR Canvas Engine: Ready</span>
+              <span className="text-xs font-mono text-purple-300 font-semibold">QR Canvas: Ready</span>
             </div>
-            <span className="text-[9px] font-mono text-slate-400">React + Vite PWA</span>
+            <span className="text-xs font-mono text-slate-400">React + Vite PWA</span>
           </div>
           <div className="grid grid-cols-3 gap-2">
             <div className="p-2 rounded-lg bg-white/5 border border-white/5 space-y-1">
-              <p className="text-[8px] font-mono text-slate-400">Export</p>
+              <p className="text-xs font-mono text-slate-400">Export</p>
               <p className="text-xs font-bold text-white">PNG / SVG</p>
             </div>
             <div className="p-2 rounded-lg bg-white/5 border border-white/5 space-y-1">
-              <p className="text-[8px] font-mono text-slate-400">Rendering</p>
+              <p className="text-xs font-mono text-slate-400">Rendering</p>
               <p className="text-xs font-bold text-emerald-400">Zero Network</p>
             </div>
             <div className="p-2 rounded-lg bg-white/5 border border-white/5 space-y-1">
-              <p className="text-[8px] font-mono text-slate-400">PWA Mode</p>
+              <p className="text-xs font-mono text-slate-400">PWA Mode</p>
               <p className="text-xs font-bold text-purple-300">Offline</p>
             </div>
           </div>
-          <div className="flex items-center justify-between pt-1 border-t border-white/5 text-[9px] font-mono text-slate-400">
+          <div className="flex items-center justify-between pt-1 border-t border-white/5 text-xs font-mono text-slate-400">
             <span>Matrix: Vector Canvas API</span>
-            <span className="text-purple-400">Instant Export</span>
+            <span className="text-purple-400 font-semibold">Instant Export</span>
           </div>
         </div>
       </div>
@@ -246,28 +246,28 @@ const projectList = [
     github: "https://github.com/Rahulweb1",
     completion: "100%",
     mockup: (
-      <div className="h-44 sm:h-48 w-full rounded-2xl bg-white/[0.02] border border-white/10 relative overflow-hidden flex items-center justify-center group-hover:border-purple-500/40 transition duration-500">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.18),transparent_70%)]" />
-        <div className="w-11/12 h-5/6 rounded-xl border border-white/15 bg-[#05020c]/95 p-3 space-y-2 relative z-10 flex flex-col justify-between shadow-2xl backdrop-blur-md">
+      <div className="h-44 sm:h-52 w-full rounded-2xl bg-white/[0.02] border border-white/10 relative overflow-hidden flex items-center justify-center group-hover:border-purple-500/40 transition duration-500">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(168,85,247,0.22),transparent_70%)]" />
+        <div className="w-11/12 h-5/6 rounded-xl border border-white/15 bg-[#05020c]/95 p-3.5 space-y-2 relative z-10 flex flex-col justify-between shadow-2xl backdrop-blur-md">
           <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
             <div className="flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-purple-400 animate-pulse shadow-[0_0_8px_#c084fc]" />
-              <span className="text-[10px] font-mono text-purple-300 font-semibold">Stream Pipeline: Active</span>
+              <span className="text-xs font-mono text-purple-300 font-semibold">Stream Pipeline: Active</span>
             </div>
-            <span className="text-[9px] font-mono text-slate-400">Context Window 4k</span>
+            <span className="text-xs font-mono text-slate-400">Context Window 4k</span>
           </div>
           <div className="space-y-1.5">
-            <div className="text-[9px] font-mono text-slate-300 bg-white/5 p-2 rounded-lg border border-white/5 truncate">
-              How do I optimize React re-renders in large state trees?
+            <div className="text-xs font-mono text-slate-300 bg-white/5 p-2 rounded-lg border border-white/5 truncate">
+              &gt; AI: Resilient state flow initialized.
             </div>
-            <div className="text-[9px] font-mono text-white bg-purple-500/10 p-2 rounded-lg ml-auto w-11/12 border border-purple-500/20 flex items-center gap-1.5 truncate">
-              <span className="h-1.5 w-1.5 rounded-full bg-purple-400 animate-ping flex-shrink-0" />
-              <span className="truncate">Use memoized selectors and isolate atomic leaf components...</span>
+            <div className="flex items-center gap-1.5 text-xs font-mono text-emerald-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping" />
+              <span>Streaming token rate: 42 tps</span>
             </div>
           </div>
-          <div className="flex justify-between items-center text-[9px] font-mono text-slate-400">
-            <span>Latency: 45ms</span>
-            <span className="text-emerald-400">Voice Synthesis Ready</span>
+          <div className="flex items-center justify-between pt-1 border-t border-white/5 text-xs font-mono text-slate-400">
+            <span>Voice: Web Speech API</span>
+            <span className="text-purple-400 font-semibold">Multi-Modal</span>
           </div>
         </div>
       </div>
@@ -280,52 +280,14 @@ const categories = ["All Projects", "Frontend Engineering", "Full Stack MERN", "
 export default function Projects() {
   const [selectedCategory, setSelectedCategory] = useState("All Projects");
   const [activeCaseStudy, setActiveCaseStudy] = useState(null);
-  const [viewMode, setViewMode] = useState("slider"); // "slider" or "grid"
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [isAutoPlay, setIsAutoPlay] = useState(true);
-  const [isHovered, setIsHovered] = useState(false);
+  const [viewMode, setViewMode] = useState("stack"); // "stack" or "grid"
 
   const filteredProjects = selectedCategory === "All Projects"
     ? projectList
     : projectList.filter((p) => p.category === selectedCategory);
 
-  // Keep activeSlide within bounds when category changes
-  useEffect(() => {
-    setActiveSlide(0);
-  }, [selectedCategory]);
-
-  const handleNext = () => {
-    setActiveSlide((prev) => (prev + 1) % filteredProjects.length);
-  };
-
-  const handlePrev = () => {
-    setActiveSlide((prev) => (prev - 1 + filteredProjects.length) % filteredProjects.length);
-  };
-
-  // ── Automatic Slide Transition (Autoplay every 3.0s continuous loop 1->5->1) ──
-  useEffect(() => {
-    if (viewMode !== "slider" || !isAutoPlay || isHovered || filteredProjects.length <= 1) return;
-
-    const interval = setInterval(() => {
-      handleNext();
-    }, 3000);
-
-    return () => clearInterval(interval);
-  }, [viewMode, isAutoPlay, isHovered, activeSlide, filteredProjects.length]);
-
-  // Keyboard navigation
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (viewMode !== "slider") return;
-      if (e.key === "ArrowLeft") handlePrev();
-      if (e.key === "ArrowRight") handleNext();
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [viewMode, filteredProjects.length]);
-
   return (
-    <div className="space-y-12">
+    <div className="space-y-10">
       {/* Header */}
       <div className="space-y-4">
         <div className="pill-badge">
@@ -369,61 +331,54 @@ export default function Projects() {
         <div className="flex flex-wrap gap-2">
           {categories.map((cat) => {
             const isActive = selectedCategory === cat;
+            const count = cat === "All Projects" 
+              ? projectList.length 
+              : projectList.filter((p) => p.category === cat).length;
+
             return (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all font-mono select-none cursor-pointer ${
+                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all font-mono select-none cursor-pointer flex items-center gap-2 ${
                   isActive
                     ? "bg-white text-black font-bold shadow-[0_0_20px_rgba(255,255,255,0.35)] scale-105"
                     : "bg-white/5 text-slate-400 hover:text-white border border-white/10 hover:border-purple-500/40 backdrop-blur-md"
                 }`}
               >
-                {cat}
+                <span>{cat}</span>
+                <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                  isActive ? "bg-black/20 text-black font-bold" : "bg-white/10 text-slate-400"
+                }`}>
+                  {count}
+                </span>
               </button>
             );
           })}
         </div>
 
-        {/* View Mode Switcher + AutoPlay Toggle */}
+        {/* View Mode Switcher */}
         <div className="flex items-center gap-2">
-          {viewMode === "slider" && (
-            <button
-              type="button"
-              onClick={() => setIsAutoPlay((v) => !v)}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono border transition-all cursor-pointer ${
-                isAutoPlay
-                  ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-300 shadow-[0_0_10px_rgba(52,211,153,0.2)]"
-                  : "bg-white/5 border-white/10 text-slate-400 hover:text-white"
-              }`}
-              title={isAutoPlay ? "Autoplay Active (Click to Pause)" : "Autoplay Paused (Click to Play)"}
-            >
-              {isAutoPlay ? <FiPause className="h-3 w-3" /> : <FiPlay className="h-3 w-3" />}
-              <span>{isAutoPlay ? "Auto-Play On" : "Auto-Play Off"}</span>
-            </button>
-          )}
-
           <div className="flex items-center gap-1 bg-[#05020c]/80 border border-white/10 p-1 rounded-full backdrop-blur-md">
             <button
               type="button"
-              onClick={() => setViewMode("slider")}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono transition-all cursor-pointer ${
-                viewMode === "slider"
-                  ? "bg-purple-500/20 text-purple-300 border border-purple-500/40 font-bold shadow-[0_0_12px_rgba(168,85,247,0.25)]"
+              onClick={() => setViewMode("stack")}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono transition-all cursor-pointer ${
+                viewMode === "stack"
+                  ? "bg-purple-500/25 text-purple-200 border border-purple-500/40 font-bold shadow-[0_0_15px_rgba(168,85,247,0.3)]"
                   : "text-slate-400 hover:text-white"
               }`}
-              title="Interactive Auto Slider View"
+              title="Interactive Scroll Stack View"
             >
               <FiSliders className="h-3.5 w-3.5" />
-              <span>Slider</span>
+              <span>Scroll Stack</span>
             </button>
             <button
               type="button"
               onClick={() => setViewMode("grid")}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono transition-all cursor-pointer ${
                 viewMode === "grid"
-                  ? "bg-purple-500/20 text-purple-300 border border-purple-500/40 font-bold shadow-[0_0_12px_rgba(168,85,247,0.25)]"
+                  ? "bg-purple-500/25 text-purple-200 border border-purple-500/40 font-bold shadow-[0_0_15px_rgba(168,85,247,0.3)]"
                   : "text-slate-400 hover:text-white"
               }`}
               title="Bento Grid Overview"
@@ -435,112 +390,107 @@ export default function Projects() {
         </div>
       </div>
 
-      {/* Main Display: Interactive Slider or Bento Grid */}
-      {viewMode === "slider" ? (
-        <div 
-          className="relative space-y-6"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-        >
-          {/* Active Featured Project Hero Card with Auto-Slide */}
-          <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#05020c]/90 backdrop-blur-2xl p-6 sm:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(168,85,247,0.12),transparent_60%)] pointer-events-none" />
+      {/* Main Display: ScrollStack (React Bits) or Bento Grid */}
+      {viewMode === "stack" ? (
+        <div className="relative pt-2">
+          {/* Subtle scroll down indicator banner */}
+          <div className="flex items-center justify-between px-2 pb-4 text-xs font-mono text-slate-400">
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-purple-400 animate-pulse shadow-[0_0_8px_#c084fc]" />
+              <span className="text-purple-300 font-semibold">Scroll Down to Stack Cards</span>
+            </div>
+            <span className="text-slate-500">
+              Showing {filteredProjects.length} Projects
+            </span>
+          </div>
 
-            {/* Top AutoPlay Dynamic Progress Bar */}
-            {isAutoPlay && !isHovered && (
-              <div className="absolute top-0 left-0 right-0 h-[2px] bg-white/5 overflow-hidden">
-                <motion.div
-                  key={activeSlide}
-                  initial={{ width: "0%" }}
-                  animate={{ width: "100%" }}
-                  transition={{ duration: 3.0, ease: "linear" }}
-                  className="h-full bg-gradient-to-r from-purple-500 via-cyan-400 to-emerald-400"
-                />
-              </div>
-            )}
+          <ScrollStack
+            key={selectedCategory}
+            itemDistance={60}
+            itemStackDistance={18}
+            topOffset={88}
+          >
+            {filteredProjects.map((p, idx) => (
+              <ScrollStackItem key={p.id}>
+                <div className="group p-6 sm:p-8 lg:p-10 relative overflow-hidden">
+                  {/* Ambient Background Aura */}
+                  <div className="absolute top-0 right-0 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none group-hover:bg-purple-600/20 transition-all duration-500" />
 
-            <AnimatePresence mode="wait">
-              {filteredProjects[activeSlide] && (
-                <motion.div
-                  key={filteredProjects[activeSlide].id}
-                  initial={{ opacity: 0, x: 25 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -25 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="grid lg:grid-cols-12 gap-8 items-center relative z-10"
-                >
-                  {/* Left Column: Details & Tech */}
-                  <div className="lg:col-span-6 space-y-5">
-                    <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-mono px-3 py-1 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 font-semibold">
-                          {filteredProjects[activeSlide].category}
-                        </span>
-                        <span className="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5">
-                          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]" />
-                          Verified Build
+                  <div className="grid lg:grid-cols-12 gap-8 items-center relative z-10">
+                    
+                    {/* Left Column: Details & Tech */}
+                    <div className="lg:col-span-6 space-y-5">
+                      <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-mono px-3 py-1 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300 font-semibold">
+                            {p.category}
+                          </span>
+                          <span className="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5">
+                            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]" />
+                            Verified Build
+                          </span>
+                        </div>
+                        <span className="text-xs font-mono text-purple-300/80 font-bold bg-white/5 px-2.5 py-1 rounded-full border border-white/10">
+                          0{idx + 1} // 0{filteredProjects.length}
                         </span>
                       </div>
-                      <span className="text-xs font-mono text-slate-400">
-                        0{activeSlide + 1} // 0{filteredProjects.length}
-                      </span>
-                    </div>
 
-                    <h3 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-                      {filteredProjects[activeSlide].title}
-                    </h3>
+                      <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight group-hover:text-purple-300 transition-colors">
+                        {p.title}
+                      </h3>
 
-                    <p className="text-sm sm:text-base text-slate-300 font-light leading-relaxed">
-                      {filteredProjects[activeSlide].valueProp}
-                    </p>
-
-                    <div className="p-4 rounded-2xl border border-white/10 bg-white/[0.02] text-xs font-mono space-y-1.5">
-                      <div className="text-purple-400 font-semibold flex items-center gap-1.5">
-                        <FiLayers className="text-purple-400" /> Architectural Pillar:
-                      </div>
-                      <p className="text-slate-200 font-light leading-relaxed">
-                        {filteredProjects[activeSlide].architecture[0]}
+                      <p className="text-sm sm:text-base text-slate-300 font-light leading-relaxed">
+                        {p.valueProp}
                       </p>
-                    </div>
 
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      {filteredProjects[activeSlide].tech.map((t) => (
-                        <span
-                          key={t}
-                          className="text-xs px-3 py-1 rounded-full border border-white/10 bg-white/5 text-slate-300 font-mono"
+                      <div className="p-4 rounded-2xl border border-white/10 bg-white/[0.02] text-xs font-mono space-y-1.5">
+                        <div className="text-purple-400 font-semibold flex items-center gap-1.5">
+                          <FiLayers className="text-purple-400" /> Architectural Pillar:
+                        </div>
+                        <p className="text-slate-200 font-light leading-relaxed">
+                          {p.architecture[0]}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-wrap gap-2 pt-1">
+                        {p.tech.map((t) => (
+                          <span
+                            key={t}
+                            className="text-xs px-3 py-1 rounded-full border border-white/10 bg-white/5 text-slate-300 font-mono hover:border-purple-500/30 transition-colors"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+
+                      {/* Action Bar: Unified Grouping */}
+                      <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setActiveCaseStudy(p)}
+                          className="btn-secondary !text-xs"
                         >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
+                          <FiMaximize2 className="h-3.5 w-3.5 text-purple-300" />
+                          <span>Inspect Architecture</span>
+                        </button>
 
-                    {/* Action Bar */}
-                    <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
-                      <button
-                        type="button"
-                        onClick={() => setActiveCaseStudy(filteredProjects[activeSlide])}
-                        className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-purple-500/40 bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 text-xs font-mono font-semibold transition-all cursor-pointer shadow-[0_0_15px_rgba(168,85,247,0.15)]"
-                      >
-                        <FiMaximize2 className="h-3.5 w-3.5" />
-                        <span>Inspect Architecture</span>
-                      </button>
-
-                      <div className="flex items-center gap-3">
                         <a
-                          href={filteredProjects[activeSlide].github}
+                          href={p.github}
                           target="_blank"
                           rel="noreferrer"
-                          className="p-2.5 rounded-full border border-white/10 bg-white/5 hover:border-purple-500/40 hover:bg-white/15 text-slate-300 hover:text-white transition-all"
+                          className="btn-icon"
                           title="View Repository"
+                          aria-label="View Repository"
                         >
                           <FiGithub className="h-4 w-4" />
                         </a>
-                        {filteredProjects[activeSlide].demo && filteredProjects[activeSlide].demo !== "#" && (
+
+                        {p.demo && p.demo !== "#" && (
                           <a
-                            href={filteredProjects[activeSlide].demo}
+                            href={p.demo}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-black text-xs font-bold hover:bg-purple-50 transition-all shadow-[0_0_20px_rgba(255,255,255,0.25)]"
+                            className="btn-primary !px-4 !py-2 !text-xs"
                           >
                             <span>Live Demo</span>
                             <FiExternalLink className="h-3.5 w-3.5" />
@@ -548,58 +498,20 @@ export default function Projects() {
                         )}
                       </div>
                     </div>
+
+                    {/* Right Column: Live Mockup HUD Box */}
+                    <div className="lg:col-span-6 flex flex-col justify-center">
+                      <Card3D maxTilt={6} glareOpacity={0.2}>
+                        <div className="p-4 sm:p-6 rounded-3xl border border-white/10 bg-[#070312]/95 shadow-2xl">
+                          {p.mockup}
+                        </div>
+                      </Card3D>
+                    </div>
                   </div>
-
-                  {/* Right Column: Live Mockup Box */}
-                  <div className="lg:col-span-6 flex flex-col justify-center">
-                    <Card3D maxTilt={6} glareOpacity={0.25}>
-                      <div className="p-4 sm:p-6 rounded-3xl border border-white/10 bg-[#070312]/90 shadow-2xl">
-                        {filteredProjects[activeSlide].mockup}
-                      </div>
-                    </Card3D>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* Slider Navigation Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 px-2">
-            <div className="flex items-center gap-2">
-              {filteredProjects.map((p, idx) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => setActiveSlide(idx)}
-                  className={`h-2.5 transition-all rounded-full cursor-pointer ${
-                    activeSlide === idx
-                      ? "w-8 bg-purple-400 shadow-[0_0_12px_#c084fc]"
-                      : "w-2.5 bg-white/20 hover:bg-white/50"
-                  }`}
-                  title={p.title}
-                />
-              ))}
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handlePrev}
-                className="p-2.5 rounded-full border border-white/10 bg-white/5 hover:border-purple-500/40 hover:bg-white/10 text-white transition-all cursor-pointer"
-                aria-label="Previous Project"
-              >
-                <FiChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                className="p-2.5 rounded-full border border-white/10 bg-white/5 hover:border-purple-500/40 hover:bg-white/10 text-white transition-all cursor-pointer"
-                aria-label="Next Project"
-              >
-                <FiChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
+                </div>
+              </ScrollStackItem>
+            ))}
+          </ScrollStack>
         </div>
       ) : (
         /* Bento Grid View */
@@ -661,38 +573,38 @@ export default function Projects() {
                     ))}
                   </div>
 
-                  <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3 mt-auto">
+                  <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-2.5 mt-auto">
                     <button
                       type="button"
                       onClick={() => setActiveCaseStudy(p)}
-                      className="inline-flex items-center gap-1.5 text-xs font-mono text-purple-300 hover:text-purple-200 transition-colors group/btn cursor-pointer"
+                      className="btn-secondary !text-xs !px-3.5 !py-2"
                     >
-                      <FiMaximize2 className="h-3.5 w-3.5 group-hover/btn:scale-110 transition-transform text-purple-400" />
-                      <span>Inspect Architecture</span>
+                      <FiMaximize2 className="h-3.5 w-3.5 text-purple-400" />
+                      <span>Inspect</span>
                     </button>
 
-                    <div className="flex items-center gap-3">
+                    <a
+                      href={p.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-icon !p-2"
+                      title="View Repository"
+                      aria-label="View Repository"
+                    >
+                      <FiGithub className="h-4 w-4" />
+                    </a>
+
+                    {p.demo && p.demo !== "#" && (
                       <a
-                        href={p.github}
+                        href={p.demo}
                         target="_blank"
                         rel="noreferrer"
-                        className="p-2 rounded-full border border-white/10 bg-white/5 hover:border-purple-500/30 hover:bg-white/15 text-slate-300 hover:text-white transition-all"
-                        title="View Repository"
+                        className="btn-primary !px-3.5 !py-2 !text-xs"
                       >
-                        <FiGithub className="h-4 w-4" />
+                        <span>Demo</span>
+                        <FiExternalLink className="h-3 w-3" />
                       </a>
-                      {p.demo && p.demo !== "#" && (
-                        <a
-                          href={p.demo}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white text-black text-xs font-bold hover:bg-purple-50 transition-all shadow-[0_0_20px_rgba(255,255,255,0.25)]"
-                        >
-                          <span>Demo</span>
-                          <FiExternalLink className="h-3 w-3" />
-                        </a>
-                      )}
-                    </div>
+                    )}
                   </div>
                 </div>
               </Card3D>

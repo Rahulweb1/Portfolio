@@ -6,7 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout.jsx";
 import Index from "./pages/Index.jsx";
 import NotFound from "./pages/NotFound.jsx";
-import PortfolioIntro from "./components/PortfolioIntro.jsx";
+import Preloader from "./components/Preloader.jsx";
 
 const queryClient = new QueryClient();
 
@@ -28,7 +28,7 @@ const App = () => {
   return (
     <QueryClientProvider client={queryClient}>
       {!introDone && (
-        <PortfolioIntro onComplete={() => setIntroDone(true)} />
+        <Preloader onComplete={() => setIntroDone(true)} />
       )}
       <BrowserRouter>
         <AppRoutes />

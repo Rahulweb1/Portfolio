@@ -20,7 +20,7 @@ import {
   SiNodedotjs, 
   SiExpress,
   SiHtml5,
-  SiCss3,
+  SiCss as SiCss3,
   SiGithub,
   SiPostman
 } from "react-icons/si";
@@ -132,21 +132,24 @@ export default function HeroShowcaseBox({ onExploreProjects }) {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full border border-purple-500/30 bg-purple-500/15 text-purple-200 shadow-[0_0_10px_rgba(168,85,247,0.2)]">
+            <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full border border-purple-500/30 bg-purple-500/15 text-purple-200 shadow-[0_0_10px_rgba(168,85,247,0.2)]">
               {currentTab.badge}
             </span>
           </div>
         </div>
 
         {/* Tab Selection Header */}
-        <div className="flex rounded-xl bg-white/[0.04] border border-white/10 p-1 gap-1 relative z-10">
+        <div className="flex rounded-xl bg-white/[0.04] border border-white/10 p-1.5 gap-1.5 relative z-10" role="tablist" aria-label="Console System Views">
           {showcaseTabs.map((tab, idx) => {
             const isActive = idx === activeTabIdx;
             return (
               <button
+                type="button"
                 key={tab.id}
                 onClick={() => setActiveTabIdx(idx)}
-                className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-mono font-bold tracking-wider transition-all ${
+                role="tab"
+                aria-selected={isActive}
+                className={`flex-1 py-2 px-3 rounded-lg text-xs font-mono font-bold tracking-wider transition-all cursor-pointer select-none ${
                   isActive
                     ? "bg-white text-black shadow-[0_0_20px_rgba(255,255,255,0.3)] scale-[1.02]"
                     : "text-slate-400 hover:text-white hover:bg-white/5"
@@ -173,7 +176,7 @@ export default function HeroShowcaseBox({ onExploreProjects }) {
                 <h3 className="text-base font-bold text-white tracking-tight">
                   {currentTab.title}
                 </h3>
-                <span className="text-[11px] font-mono text-purple-400">Online</span>
+                <span className="text-xs font-mono text-purple-300">Live Status</span>
               </div>
               <p className="text-xs text-slate-300 font-light mt-0.5 leading-relaxed">
                 {currentTab.tagline}
@@ -195,7 +198,7 @@ export default function HeroShowcaseBox({ onExploreProjects }) {
                       </div>
                       <span className="font-semibold text-slate-200">{pt.label}</span>
                     </div>
-                    <span className="font-mono text-[11px] text-purple-300 truncate max-w-[200px] text-right">
+                    <span className="font-mono text-xs text-purple-300 text-right whitespace-nowrap pl-2">
                       {pt.val}
                     </span>
                   </div>
@@ -204,41 +207,42 @@ export default function HeroShowcaseBox({ onExploreProjects }) {
             </div>
 
             {/* Interactive Code / Live Terminal Box */}
-            <div className="relative group/code rounded-xl border border-white/10 bg-[#030108]/95 p-3.5 font-mono text-[11px] text-purple-200 overflow-x-auto shadow-inner">
-              <button
-                onClick={handleCopyCode}
-                className="absolute top-2.5 right-2.5 p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-all opacity-0 group-hover/code:opacity-100"
-                title="Copy snippet"
-              >
-                {copied ? <FiCheck className="w-3.5 h-3.5 text-emerald-400" /> : <FiCopy className="w-3.5 h-3.5" />}
-              </button>
-              <pre className="text-slate-300 whitespace-pre-wrap leading-relaxed">
+            <div className="relative rounded-xl border border-white/10 bg-[#030108]/95 p-3.5 font-mono text-xs text-purple-200 overflow-x-auto shadow-inner">
+              <div className="flex items-center justify-between pb-2 mb-2 border-b border-white/10">
+                <span className="text-xs font-mono text-slate-400">Terminal Output</span>
+                <button
+                  type="button"
+                  onClick={handleCopyCode}
+                  className="btn-ghost !px-2.5 !py-1 !text-xs text-slate-300 hover:text-white"
+                  title="Copy snippet"
+                  aria-label="Copy snippet"
+                >
+                  {copied ? <FiCheck className="w-3.5 h-3.5 text-emerald-400" /> : <FiCopy className="w-3.5 h-3.5 text-purple-400" />}
+                  <span className={copied ? "text-emerald-400 font-bold" : "text-slate-300"}>
+                    {copied ? "Copied" : "Copy"}
+                  </span>
+                </button>
+              </div>
+              <pre className="text-slate-300 whitespace-pre-wrap leading-relaxed text-xs">
                 {currentTab.codeSnippet}
               </pre>
             </div>
           </motion.div>
         </AnimatePresence>
 
-        {/* Action Footer & Step Indicator */}
+        {/* Action Footer */}
         <div className="pt-3 border-t border-white/10 flex items-center justify-between relative z-10">
-          <div className="flex items-center gap-1.5">
-            {showcaseTabs.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setActiveTabIdx(i)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  i === activeTabIdx ? "w-6 bg-purple-400 shadow-[0_0_10px_#c084fc]" : "w-1.5 bg-white/20 hover:bg-white/40"
-                }`}
-                aria-label={`Slide ${i + 1}`}
-              />
-            ))}
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]" />
+            <span className="text-xs font-mono text-slate-400">Environment Ready</span>
           </div>
 
           <button
+            type="button"
             onClick={onExploreProjects}
-            className="inline-flex items-center gap-1 text-xs font-mono font-bold text-white hover:text-purple-300 transition-colors group"
+            className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-white hover:text-purple-300 transition-colors group cursor-pointer"
           >
-            <span>Inspect All Deliverables</span>
+            <span>Inspect Deliverables</span>
             <FiArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform text-purple-400" />
           </button>
         </div>

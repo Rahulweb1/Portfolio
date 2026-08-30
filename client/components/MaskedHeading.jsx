@@ -174,6 +174,11 @@ const MaskedHeading = ({
 
   useEffect(() => {
     sync();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        sync();
+      });
+    }
   }, [sync, words, tag, align, weight, tracking, lineHeight, textScale]);
 
   useEffect(() => {
@@ -248,7 +253,6 @@ const MaskedHeading = ({
 
     if (trigger === 'view') {
       settle();
-      rest();
       const io = new IntersectionObserver(
         entries => {
           if (entries.some(e => e.isIntersecting)) {
@@ -256,7 +260,7 @@ const MaskedHeading = ({
             io.disconnect();
           }
         },
-        { threshold: 0.25 }
+        { threshold: 0.01, rootMargin: '100px 0px' }
       );
       io.observe(root);
       return () => {

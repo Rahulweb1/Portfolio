@@ -99,7 +99,7 @@ export default function EngineeringShowcase() {
 
         <div className="w-full">
           <MaskedHeading 
-            text="Engineering Philosophy" 
+            text="Engineering" 
             tag="h2"
             mediaType="video"
             src="/projects.mp4"
@@ -121,7 +121,7 @@ export default function EngineeringShowcase() {
             textScale={0.075}
           />
         </div>
-        <p className="text-slate-300 max-w-2xl text-lg leading-relaxed font-light">
+        <p className="text-slate-300 max-w-2xl text-base sm:text-lg leading-relaxed font-light">
           How I approach software engineering: from systemic frontend state design to structured server logic, strict validation boundaries, and reliable data persistence.
         </p>
       </div>
@@ -130,7 +130,7 @@ export default function EngineeringShowcase() {
       <div className="space-y-6">
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-purple-400 shadow-[0_0_10px_#a855f7]" />
-          <h3 className="text-sm font-mono uppercase tracking-widest text-slate-400 font-bold">
+          <h3 className="text-sm font-mono font-bold text-slate-300">
             Full-Stack Architectural Topology
           </h3>
         </div>
@@ -142,9 +142,10 @@ export default function EngineeringShowcase() {
             const Icon = tier.icon;
             return (
               <button
+                type="button"
                 key={tier.id}
                 onClick={() => setSelectedTier(tier.id)}
-                className={`p-4 rounded-2xl border text-left transition-all flex items-center gap-3.5 backdrop-blur-xl ${
+                className={`p-4 rounded-2xl border text-left transition-all flex items-center gap-3.5 backdrop-blur-xl cursor-pointer ${
                   isSelected
                     ? "border-purple-500/50 bg-[#070312]/95 shadow-[0_0_30px_rgba(168,85,247,0.25)] ring-1 ring-purple-500/40"
                     : "border-white/10 bg-[#05020c]/70 hover:border-purple-500/30 hover:bg-[#070312]/70 text-slate-400"
@@ -161,8 +162,8 @@ export default function EngineeringShowcase() {
                   <h4 className={`text-sm font-bold truncate ${isSelected ? "text-white" : "text-slate-300"}`}>
                     {tier.title}
                   </h4>
-                  <p className="text-[11px] font-mono text-purple-400 truncate">
-                    {tier.id.toUpperCase()} LAYER
+                  <p className="text-xs font-mono text-purple-400 truncate">
+                    {tier.id} Layer
                   </p>
                 </div>
               </button>
@@ -203,7 +204,7 @@ export default function EngineeringShowcase() {
                 </p>
 
                 <div className="space-y-3">
-                  <h5 className="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold flex items-center gap-1.5">
+                  <h5 className="text-xs font-mono font-bold text-slate-300 flex items-center gap-1.5">
                     <FiLayers className="text-purple-400" /> Key Architectural Principles:
                   </h5>
                   <div className="grid sm:grid-cols-2 gap-3">
@@ -225,7 +226,7 @@ export default function EngineeringShowcase() {
       <div className="space-y-6">
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-purple-400 shadow-[0_0_10px_#a855f7]" />
-          <h3 className="text-sm font-mono uppercase tracking-widest text-slate-400 font-bold">
+          <h3 className="text-sm font-mono font-bold text-slate-300">
             Development Execution Pipeline
           </h3>
         </div>

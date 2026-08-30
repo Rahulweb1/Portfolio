@@ -7,22 +7,22 @@ export default function PortfolioIntro({ onComplete }) {
   const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
-    // Smooth 2.0s progress loader
+    // Fast non-blocking progress loader (500ms total)
     const interval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
           return 100;
         }
-        return prev + 3;
+        return prev + 12;
       });
-    }, 45);
+    }, 30);
 
-    const t1 = setTimeout(() => setStep(1), 250);
-    const t2 = setTimeout(() => setStep(2), 750);
+    const t1 = setTimeout(() => setStep(1), 100);
+    const t2 = setTimeout(() => setStep(2), 250);
     const t3 = setTimeout(() => {
       handleFinish();
-    }, 2000); // 2.0s total
+    }, 550); // 550ms fast intro
 
     return () => {
       clearInterval(interval);
@@ -62,8 +62,9 @@ export default function PortfolioIntro({ onComplete }) {
             </div>
 
             <button
+              type="button"
               onClick={handleFinish}
-              className="px-3 py-1 rounded-full border border-white/20 hover:border-white text-neutral-300 hover:text-white bg-white/5 backdrop-blur-md transition-all text-[10px] uppercase tracking-wider cursor-pointer"
+              className="btn-ghost !px-3 !py-1 !text-xs uppercase"
             >
               Skip →
             </button>

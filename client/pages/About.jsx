@@ -28,6 +28,7 @@ import {
 import GlareHover from "../components/GlareHover.jsx";
 import Card3D from "../components/Card3D.jsx";
 import MaskedHeading from "../components/MaskedHeading.jsx";
+import SectionScrollMask from "../components/SectionScrollMask.jsx";
 
 export default function About() {
   const [activeSkill, setActiveSkill] = useState("React.js");
@@ -36,7 +37,7 @@ export default function About() {
     { 
       icon: SiReact, 
       label: "React.js", 
-      level: "90%", 
+      level: "Advanced", 
       desc: "Custom hooks, state caching, component architecture & responsive SPA lifecycle", 
       color: "text-purple-400",
       bgGlow: "rgba(168, 85, 247, 0.15)",
@@ -45,7 +46,7 @@ export default function About() {
     { 
       icon: SiJavascript, 
       label: "JavaScript", 
-      level: "88%", 
+      level: "Advanced", 
       desc: "ES6+, Async/Await, Closures, DOM optimization & Event Delegation", 
       color: "text-amber-400",
       bgGlow: "rgba(251, 191, 36, 0.15)",
@@ -54,7 +55,7 @@ export default function About() {
     { 
       icon: SiMongodb, 
       label: "MongoDB", 
-      level: "82%", 
+      level: "Proficient", 
       desc: "Document modeling, collections, indexing, CRUD pipelines & Atlas integration", 
       color: "text-emerald-400",
       bgGlow: "rgba(52, 211, 153, 0.15)",
@@ -63,7 +64,7 @@ export default function About() {
     { 
       icon: SiHtml5, 
       label: "HTML5", 
-      level: "95%", 
+      level: "Advanced", 
       desc: "Semantic elements, SEO optimization, high accessibility & responsive structures", 
       color: "text-orange-400",
       bgGlow: "rgba(251, 146, 60, 0.15)",
@@ -72,7 +73,7 @@ export default function About() {
     { 
       icon: FaCss3, 
       label: "CSS3 & Tailwind", 
-      level: "92%", 
+      level: "Advanced", 
       desc: "Flexbox, CSS Grid, Glassmorphic UI design, Keyframe animations & design tokens", 
       color: "text-sky-400",
       bgGlow: "rgba(56, 189, 248, 0.15)",
@@ -124,7 +125,7 @@ export default function About() {
   };
 
   return (
-    <div className="space-y-10">
+    <SectionScrollMask className="space-y-10">
       {/* Header Section */}
       <div className="space-y-4">
         <div className="pill-badge">
@@ -164,11 +165,11 @@ export default function About() {
       </div>
 
       {/* Main Bento Grid */}
-      <div className="grid gap-8 lg:grid-cols-12 items-start">
+      <div className="grid gap-8 lg:grid-cols-12 items-stretch">
         
-        {/* LEFT COLUMN: Internship & Academic Journey (7 Cols) */}
+        {/* LEFT COLUMN: Internship & Academic Journey (6 Cols) */}
         <motion.div 
-          className="lg:col-span-7 space-y-8"
+          className="lg:col-span-6 space-y-6 flex flex-col justify-between"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -177,24 +178,24 @@ export default function About() {
           {/* Bento Card 1: Professional Internship Spotlight */}
           <motion.div variants={itemVariants}>
             <Card3D
-              maxTilt={10}
+              maxTilt={8}
               glareOpacity={0.2}
               borderRadius="1.75rem"
               className="w-full"
             >
-              <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-[#080415]/95 via-[#05020c]/90 to-[#030108]/95 backdrop-blur-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden group hover:border-purple-500/40 transition-all duration-500">
+              <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-[#080415]/95 via-[#05020c]/90 to-[#030108]/95 backdrop-blur-2xl p-6 sm:p-7 shadow-2xl relative overflow-hidden group hover:border-purple-500/40 transition-all duration-500">
                 {/* Decorative ambient background orb */}
                 <div className="absolute top-0 right-0 w-72 h-72 bg-purple-600/10 rounded-full blur-3xl pointer-events-none group-hover:bg-purple-600/20 transition-all duration-700" />
 
                 {/* Header with Company details */}
-                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-6 relative z-10">
+                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5 relative z-10">
                   <div className="flex items-center gap-3.5">
                     <div className="p-3 rounded-2xl bg-purple-500/15 border border-purple-500/30 text-purple-300 shadow-[0_0_20px_rgba(168,85,247,0.25)]">
                       <FiBriefcase className="h-6 w-6" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-mono uppercase tracking-widest text-purple-300 bg-purple-500/15 px-2.5 py-0.5 rounded-full border border-purple-500/30 font-bold">
+                        <span className="text-xs font-mono text-purple-300 bg-purple-500/15 px-2.5 py-0.5 rounded-full border border-purple-500/30 font-bold">
                           Internship
                         </span>
                         <span className="text-xs font-mono text-purple-300 flex items-center gap-1">
@@ -216,13 +217,13 @@ export default function About() {
                       <FiMapPin className="text-purple-400" />
                       <span>Coimbatore, India</span>
                     </div>
-                    <span className="text-[11px] text-slate-500 pt-0.5">Software Engineering Division</span>
+                    <span className="text-xs text-slate-400 pt-0.5">Software Engineering Division</span>
                   </div>
                 </div>
 
                 {/* Key Deliverables & Achievements Grid */}
-                <div className="pt-6 space-y-4 relative z-10">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold flex items-center gap-2">
+                <div className="pt-5 space-y-4 relative z-10">
+                  <h4 className="text-xs font-mono font-bold text-slate-300 flex items-center gap-2">
                     <FiLayers className="text-purple-400" /> Core Responsibilities & Impact
                   </h4>
 
@@ -247,11 +248,11 @@ export default function About() {
                 </div>
 
                 {/* Technology Badges Footer */}
-                <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs font-mono relative z-10">
+                <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs font-mono relative z-10">
                   <span className="text-slate-400">Environment Stack:</span>
                   <div className="flex flex-wrap gap-1.5">
                     {["ReactJS", "JavaScript ES6+", "HTML5", "CSS3", "Git", "REST APIs"].map((tech) => (
-                      <span key={tech} className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-300 text-[11px]">
+                      <span key={tech} className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs">
                         {tech}
                       </span>
                     ))}
@@ -265,19 +266,19 @@ export default function About() {
           <motion.div variants={itemVariants} className="space-y-4">
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-purple-400 shadow-[0_0_10px_#a855f7]" />
-              <h3 className="text-sm font-mono uppercase tracking-widest text-slate-400 font-bold">
+              <h3 className="text-sm font-mono font-bold text-slate-300">
                 Academic Background & Qualifications
               </h3>
             </div>
 
             {/* University Degree Card */}
             <Card3D
-              maxTilt={10}
+              maxTilt={8}
               glareOpacity={0.2}
               borderRadius="1.5rem"
               className="w-full"
             >
-              <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-[#080415]/95 to-[#030108]/95 backdrop-blur-2xl p-6 sm:p-7 shadow-2xl relative overflow-hidden group hover:border-purple-500/40 transition-all duration-300">
+              <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-[#080415]/95 to-[#030108]/95 backdrop-blur-2xl p-6 shadow-2xl relative overflow-hidden group hover:border-purple-500/40 transition-all duration-300">
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-4">
                   <div className="flex items-center gap-3">
                     <div className="p-3 rounded-2xl bg-purple-500/15 border border-purple-500/30 text-purple-300 shadow-[0_0_15px_rgba(168,85,247,0.25)]">
@@ -298,7 +299,7 @@ export default function About() {
                       2026 Passout
                     </span>
                     <span className="text-xs font-mono px-3 py-1 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-200 font-bold shadow-[0_0_15px_rgba(168,85,247,0.35)]">
-                      GPA: 7.00
+                      GPA 7.00
                     </span>
                   </div>
                 </div>
@@ -365,9 +366,9 @@ export default function About() {
           </motion.div>
         </motion.div>
 
-        {/* RIGHT COLUMN: Skills, Tools & Certifications (5 Cols) */}
+        {/* RIGHT COLUMN: Skills, Tools & Certifications (6 Cols) */}
         <motion.div 
-          className="lg:col-span-5 space-y-6"
+          className="lg:col-span-6 space-y-6 flex flex-col justify-between"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -381,7 +382,7 @@ export default function About() {
               glareColor="#ffffff"
               className="w-full"
             >
-              <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-[#080415]/95 via-[#05020c]/90 to-[#030108]/95 backdrop-blur-2xl p-6 sm:p-7 shadow-2xl space-y-6 relative overflow-hidden">
+              <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-[#080415]/95 via-[#05020c]/90 to-[#030108]/95 backdrop-blur-2xl p-6 sm:p-7 shadow-2xl space-y-5 relative overflow-hidden">
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
                   <div className="flex items-center gap-2.5">
                     <div className="p-2 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400">
@@ -389,10 +390,10 @@ export default function About() {
                     </div>
                     <div>
                       <h3 className="text-lg font-bold text-white">Technical Proficiencies</h3>
-                      <p className="text-[11px] font-mono text-slate-400">Core Engineering DNA</p>
+                      <p className="text-xs font-mono text-slate-400">Core Engineering DNA</p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-purple-300">
+                  <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-purple-300">
                     Interactive
                   </span>
                 </div>
@@ -418,10 +419,12 @@ export default function About() {
                             </div>
                             <div>
                               <span className="text-sm font-bold text-white block">{label}</span>
-                              <span className="text-[10px] font-mono text-purple-300 block">{badge}</span>
+                              <span className="text-xs font-mono text-purple-300 block">{badge}</span>
                             </div>
                           </div>
-                          <span className="text-xs font-mono font-bold text-slate-300">{level}</span>
+                          <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-200">
+                            {level}
+                          </span>
                         </div>
 
                         {isSelected && (
@@ -441,7 +444,7 @@ export default function About() {
 
                 {/* Developer Toolbelt Grid */}
                 <div className="pt-3 border-t border-white/10 space-y-3">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold flex items-center gap-1.5">
+                  <h4 className="text-xs font-mono font-bold text-slate-300 flex items-center gap-1.5">
                     <FiTerminal className="text-purple-400" /> Developer Environment & Toolchain
                   </h4>
 
@@ -454,7 +457,7 @@ export default function About() {
                         <Icon className={`h-4 w-4 flex-shrink-0 ${color}`} />
                         <div className="truncate">
                           <span className="text-xs font-bold block truncate">{label}</span>
-                          <span className="text-[10px] text-slate-400 block truncate">{role}</span>
+                          <span className="text-xs text-slate-400 block truncate">{role}</span>
                         </div>
                       </div>
                     ))}
@@ -482,7 +485,7 @@ export default function About() {
                       Deep Learning for NLP Workshop
                     </h4>
                   </div>
-                  <span className="text-[11px] font-mono text-purple-300 bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20 font-bold">
+                  <span className="text-xs font-mono text-purple-300 bg-purple-500/10 px-2.5 py-0.5 rounded-full border border-purple-500/20 font-bold">
                     10/2023
                   </span>
                 </div>
@@ -503,28 +506,27 @@ export default function About() {
             >
               <div className="p-5 rounded-2xl border border-white/10 bg-[#05020c]/85 backdrop-blur-xl space-y-3 shadow-xl">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                  <h4 className="text-xs font-mono font-bold text-slate-300 flex items-center gap-1.5">
                     <FiCheckCircle className="text-purple-400" /> Authenticity Declaration
                   </h4>
-                  <span className="text-[10px] font-mono text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded-full border border-purple-500/20">
+                  <span className="text-xs font-mono text-purple-300 bg-purple-500/10 px-2 py-0.5 rounded-full border border-purple-500/20 font-semibold">
                     Signed
                   </span>
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed font-light italic">
                   "I hereby declare that all academic credentials, professional experiences, and technical accomplishments mentioned herein are authentic and up to date."
                 </p>
-                <div className="flex justify-between items-center pt-2.5 border-t border-white/10 text-[11px] font-mono text-slate-400">
+                <div className="flex justify-between items-center pt-2.5 border-t border-white/10 text-xs font-mono text-slate-400">
                   <span className="flex items-center gap-1">
                     <FiMapPin className="h-3 w-3 text-purple-400" /> Erode, Tamil Nadu, India
                   </span>
-                  <span className="text-white font-bold tracking-widest uppercase">RAHUL K</span>
+                  <span className="text-white font-bold tracking-wider">RAHUL K</span>
                 </div>
               </div>
             </GlareHover>
           </motion.div>
         </motion.div>
-
       </div>
-    </div>
+    </SectionScrollMask>
   );
 }
